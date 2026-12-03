@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}首頁｜手作社 CraftLink{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>手作社 CraftLink</h1>
+    <p>手作達人與慈善機構合作開班，社區人士報名學習；義賣習作與手作，支援可持續興趣同弱勢社群收入。</p>
+    <p>
+        <a class="btn" href="{% url 'course_list' %}">瀏覽興趣班</a>
+    </p>
+</section>
+
+<section>
+    <h2>最新興趣班</h2> 
+    {% if courses %} 
+        <div class="card-list"> 
+            {% for course in courses %} 
+                <article class="card"> 
+                    <h3>{{ course.title }}</h3> 
+                    <p>{{ course.start_at }} · {{ course.location }}</p> 
+                    <p>名額 {{ course.capacity }} · 費用 HK${{ course.fee }}</p> 
+                </article> 
+            {% endfor %} 
+        </div> 
+    {% else %} 
+        <p>暫時未有課程。請先去 <a href="/admin/">後台</a> 新增機構、達人同課程。</p> 
+    {% endif %} 
+</section>
+{% endblock %}
