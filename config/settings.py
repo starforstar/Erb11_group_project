@@ -42,7 +42,7 @@ INSTALLED_APPS = [
     'shop',
     'cms',
 ]
-
+#need like dist do?
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
