@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}興趣班｜手作社 CraftLink{% endblock %}
+{% block content %}
+<h1>興趣班列表</h1>
+<p>達人與慈善機構合作開辦的社區手作班。</p>
+
+{% if courses %}
+    <div class="card-list"> 
+        {% for course in courses %} 
+            <article class="card"> 
+                <h2>{{ course.title }}</h2> 
+                <p>{{ course.description|truncatechars:100 }}</p> 
+                <p>{{ course.artisan }} · {{ course.organization }}</p> 
+                <p>{{ course.start_at }}｜{{ course.status }}｜HK${{ course.fee }}</p> 
+            </article> 
+        {% endfor %} 
+    </div> 
+{% else %}
+    <p>未有課程資料。</p> 
+{% endif %}
+{% endblock %}
