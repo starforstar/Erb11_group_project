@@ -1,9 +1,7 @@
-{% extends "base.html" %}
-{% block title %}興趣班｜手作社 CraftLink{% endblock %}
+{% extends "truebase.html" %}
 {% block content %}
 <h1>興趣班列表</h1>
 <p>達人與慈善機構合作開辦的社區手作班。</p>
-
 {% if courses %}
     <div class="card-list"> 
         {% for course in courses %} 

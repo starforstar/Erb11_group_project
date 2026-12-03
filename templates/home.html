@@ -1,5 +1,4 @@
-{% extends "base.html" %}
-{% block title %}首頁｜手作社 CraftLink{% endblock %}
+{% extends "truebase.html" %}
 {% block content %}
 <section class="hero">
     <h1>手作社 CraftLink</h1>
@@ -8,7 +7,6 @@
         <a class="btn" href="{% url 'course_list' %}">瀏覽興趣班</a>
     </p>
 </section>
-
 <section>
     <h2>最新興趣班</h2> 
     {% if courses %} 

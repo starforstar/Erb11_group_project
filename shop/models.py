@@ -14,7 +14,6 @@ class Product(models.Model):
     product_type = models.CharField(max_length=30, choices=TYPE_CHOICES)
     price = models.DecimalField(max_digits=8, decimal_places=2)
     stock = models.PositiveIntegerField(default=0)
-    image = models.ImageField(upload_to="products/", blank=True, null=True)
     is_published = models.BooleanField(default=True)
     organization = models.ForeignKey(
         "courses.CharityOrganization",
