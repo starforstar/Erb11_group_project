@@ -1,0 +1,21 @@
+{% extends "truebase.html" %}
+{% block title %}Dashboard | CraftLink{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h1>Dashboard</h1>
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert" style="padding:10px;margin:10px 0;background:#eef7ee;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+  <p>Hello, {{ user.username }}!</p>
+  <p>Your class enrollments and orders will show here later.</p>
+  <p><a class="btn btn-primary" href="{% url 'course_list' %}">Browse classes</a></p>
+  <form method="post" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button class="btn btn-secondary" type="submit">Logout</button>
+  </form>
+</div>
+{% endblock %}

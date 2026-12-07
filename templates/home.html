@@ -3,13 +3,37 @@
 {% block content %}
 <section class="hero">
     <h1>手作社 CraftLink</h1>
-    <p>手作達人與慈善機構合作開班，社區人士報名學習；義賣習作與手作，支援可持續興趣同弱勢社群收入。</p>
-    <p>
-        <a class="btn" href="{% url 'course_list' %}">瀏覽興趣班</a>
-    </p>
-</section>
+    <p>手作社 CraftLink 係一個連接手作達人、慈善機構同社區朋友嘅平台。
+我哋提供多樣興趣班，包括織頸巾、陶藝、調配專屬香水，以及天然手工皂製作，等大家喺輕鬆氣氛入面學到實用手藝，亦可以認識一班同樣鍾意創作嘅人。
 
-<section>
+除咗報名參加課程，平台亦會售賣興趣班習作、弱勢社群手工作品，同埋原創文創週邊。每份支持都有助增加弱勢社群收入，並持續支援社區手作活動同可持續興趣學習。
+
+無論你係初學者定想進修，都可以喺呢度找到適合自己嘅手作體驗——用雙手創造，用創作連結社區。</p>
+    {% load static %}
+<div class="class-photos" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.5rem 0;">
+    <div>
+        <img src="{% static 'img/IMG_9097.AVIF' %}" alt="陶藝興趣班" style="width:100%;height:220px;object-fit:cover;border-radius:8px;">
+        <p style="margin:.4rem 0 0;">陶藝</p>
+    </div>
+    <div>
+        <img src="{% static 'img/IMG_9098.WEBP' %}" alt="調配專屬香水" style="width:100%;height:220px;object-fit:cover;border-radius:8px;">
+        <p style="margin:.4rem 0 0;">調配專屬香水</p>
+    </div>
+    <div>
+        <img src="{% static 'img/IMG_9100.JPG' %}" alt="天然手工皂" style="width:100%;height:220px;object-fit:cover;border-radius:8px;">
+        <p style="margin:.4rem 0 0;">天然手工皂</p>
+    </div>
+    <div>
+        <img src="{% static 'img/IMG_9103.JPG' %}" alt="織頸巾" style="width:100%;height:220px;object-fit:cover;border-radius:8px;">
+        <p style="margin:.4rem 0 0;">織頸巾</p>
+    </div>
+</div>
+</section>
+{% endblock %}
+
+
+
+<!--<section>
     <h2>最新興趣班</h2> 
     {% if courses %} 
         <div class="card-list"> 
@@ -24,5 +48,4 @@
     {% else %} 
         <p>暫時未有課程。請先去 <a href="/admin/">後台</a> 新增機構、達人同課程。</p> 
     {% endif %} 
-</section>
-{% endblock %}
+</section> 

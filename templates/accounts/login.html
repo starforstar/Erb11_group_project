@@ -1,0 +1,29 @@
+{% extends "truebase.html" %}
+{% block title %}Login | CraftLink{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:480px;">
+  <h1>Login</h1>
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-danger" style="color:#b00020;background:#fdecea;padding:10px;margin:10px 0;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+  <form method="post" action="{% url 'accounts:login' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Password</label>
+      <input type="password" name="password" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+  </form>
+  <p class="mt-3 text-center">
+    No account yet? <a href="{% url 'accounts:register' %}">Register</a>
+  </p>
+</div>
+{% endblock %}
