@@ -43,10 +43,10 @@ DJANGO_APPS = [
     'django.contrib.humanize',
 
 ]
-APPS = ['cms.apps.CmsConfig',
-        "shop.apps.ShopConfig",
+APPS = [
         "courses.apps.CoursesConfig",
         "accounts.apps.AccountsConfig",
+        "product.apps.ProductConfig",
         ]
 
 
