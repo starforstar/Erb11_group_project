@@ -1,9 +1,69 @@
 .login-box {
-  min-height: 400px;
+  min-height: calc(100vh - 110px); /* 減去 navbar 和 footer 的總高度 */
 }
 
-@media (min-width: 992px) {
-  .login-box {
-    min-height: 440px;
+
+.login-right-panel {
+  overflow: hidden;      /* 防止 kenburns 缩放溢出 */
+}
+
+.login-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: kenburns 20s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 半透明遮罩，保证表单文字可读（可调透明度） */
+.login-bg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* 内容层必须在背景之上，且能点击 */
+.login-content-layer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1) translate(0, 0); }
+  to   { transform: scale(1.12) translate(-3%, -2%); }
+}
+
+#loginLeftImg {
+  transition: opacity 0.6s ease-in-out;
+}
+
+.register-bg {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  background-color: #1e293b;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@media (max-width: 768px) {
+  .register-bg {
+    background-attachment: scroll;
   }
+}
+
+  .register-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(6px);
+  }
+
+  .site-footer {
+  padding: 16px 0;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
 }

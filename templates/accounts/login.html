@@ -1,20 +1,22 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
 <div class="container-fluid px-0">
   <div class="row no-gutters login-box">
-    {% comment %} 左側深色視覺區（圖片滿版 + 文字疊在圖片下方） {% endcomment %}
+
+    {% comment %} 左側深色視覺區 {% endcomment %}
     <div class="col-lg-5 d-none d-lg-block position-relative p-0 text-white bg-dark">
       <img
-        src="https://picsum.photos/600/400"
-        alt="CraftLink 手作社視覺圖"
-        class="w-100 h-100"
-        style="object-fit: cover;"
-      />
-
-      {% comment %} 疊在圖片上，並用 justify-content-end 把文字推到底部 {% endcomment %}
+  id="loginLeftImg"
+  data-src="https://picsum.photos/600/400"
+  src="https://picsum.photos/600/400"
+  alt="CraftLink 手作社視覺圖"
+  class="w-100 h-100"
+  style="object-fit: cover;"
+/>
       <div
         class="card-img-overlay d-flex flex-column justify-content-end p-4 p-lg-5"
-        style="background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0) 100%);"
+        style="background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,0) 100%);"
       >
         <p class="lead mb-2 text-center">
           手作達人 × 慈善機構，一起打造有溫度的社區興趣班與義賣體驗。
@@ -26,63 +28,59 @@
       </div>
     </div>
 
-    {% comment %} 右側登入表單區（7 欄，收緊 padding 與間距） {% endcomment %}
-    <div class="col-12 col-lg-7 bg-white d-flex flex-column justify-content-center p-3 p-md-4">
-      <div class="text-right small text-muted mb-2">
-        還沒有帳號？
-        <a href="{% url 'accounts:register' %}" class="font-weight-bold text-primary">立即註冊</a>
-      </div>
+    {% comment %} 右側登入表單區 {% endcomment %}
+    <div class="col-12 col-lg-7 position-relative d-flex flex-column justify-content-center p-3 p-md-4 login-right-panel">
 
-      <div class="mx-auto w-100" style="max-width: 420px;">
-        <h1 class="h3 font-weight-bold mb-1">Login</h1>
-        <p class="text-muted small mb-3">
-          請輸入你的帳號與密碼登入 CraftLink 帳號。
-        </p>
+    {% comment %} 动态背景层 {% endcomment %}
+<div
+  id="loginBg"
+  class="login-bg-layer"
+  data-bg="https://picsum.photos/600/400"
+></div>
+      {% comment %} 内容层：所有可见内容放这里 {% endcomment %}
+      <div class="login-content-layer">
 
-        <form method="POST" action="{% url 'accounts:login' %}">
-          {% csrf_token %}
+        <div class="text-right small text-muted mb-2">
+          還沒有帳號？
+          <a href="{% url 'accounts:register' %}" class="font-weight-bold text-primary">立即註冊</a>
+        </div>
 
-          <div class="form-group mb-3">
-            <label for="id_username" class="small font-weight-bold text-uppercase text-muted">
-              Username
-            </label>
-            <input
-              type="text"
-              name="username"
-              id="id_username"
-              class="form-control"
-              placeholder="輸入你的使用者名稱"
-              required
-            />
-          </div>
+        <div class="mx-auto w-100" style="max-width: 420px;">
+          <h1 class="h3 font-weight-bold mb-1">現在登入</h1>
+          <p class="text-muted small mb-3">
+            請輸入你的帳號與密碼登入 CraftLink 帳號。
+          </p>
 
-          <div class="form-group mb-2">
-            <label for="id_password" class="small font-weight-bold text-uppercase text-muted">
-              Password
-            </label>
-            <input
-              type="password"
-              name="password"
-              id="id_password"
-              class="form-control"
-              placeholder="••••••••••••"
-              required
-            />
-          </div>
+          <form method="POST" action="{% url 'accounts:login' %}">
+            {% csrf_token %}
 
-          <div class="text-right mb-3">
-            <a href="#" class="small text-muted">忘記密碼？</a>
-          </div>
+            <div class="form-group mb-3">
+              <label for="id_username" class="small font-weight-bold text-uppercase text-muted">使用者名稱</label>
+              <input type="text" name="username" id="id_username" class="form-control"
+                     placeholder="輸入你的使用者名稱" required />
+            </div>
 
-          <button type="submit" class="btn btn-primary font-weight-bold px-4 py-2">
-            SIGN IN NOW
-          </button>
-        </form>
-<br />
-                      {% include 'partials/_alert.html' %}
+            <div class="form-group mb-2">
+              <label for="id_password" class="small font-weight-bold text-uppercase text-muted">密碼</label>
+              <input type="password" name="password" id="id_password" class="form-control"
+                     placeholder="輸入你的密碼" required />
+            </div>
 
+            <div class="text-right mb-3">
+              <a href="#" class="small text-muted">忘記密碼？</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary font-weight-bold px-4 py-2">
+              登入
+            </button>
+          </form>
+
+          <br />
+          {% include 'partials/_alert.html' %}
+        </div>
       </div>
     </div>
+
   </div>
 </div>
 {% endblock %}

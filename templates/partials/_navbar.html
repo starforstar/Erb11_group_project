@@ -17,15 +17,15 @@
     </button>
 
     <div class="collapse navbar-collapse" id="mainNavbar">
-
-     {% comment %} 左側主選單 {% endcomment %}
+      {% comment %} 左側主選單 {% endcomment %}
       <ul class="navbar-nav mr-auto">
-        <li class="nav-item {% if request.resolver_match.view_name == 'courses:home' %}active{% endif %}">
-          <a class="nav-link font-weight-bold" href="{% url 'courses:home' %}">首頁</a>
+        {% url 'courses:home' as home_url %}
+        <li class="nav-item {% if request.path == home_url %}active{% endif %}">
+          <a class="nav-link font-weight-bold" href="{{ home_url }}">首頁</a>
         </li>
 
         {% comment %} 興趣班 Dropdown {% endcomment %}
-        <li class="nav-item dropdown {% if 'courses' in request.path and request.resolver_match.view_name != 'courses:home' %}active{% endif %}">
+        <li class="nav-item dropdown {% if 'courses' in request.path and request.path != home_url %}active{% endif %}">
           <a
             class="nav-link dropdown-toggle font-weight-bold"
             href="#"
@@ -39,11 +39,10 @@
           </a>
           <div class="dropdown-menu" aria-labelledby="coursesDropdown">
             <a class="dropdown-item font-weight-bold" href="{% url 'courses:course_list' %}">全部興趣班</a>
-            {% comment %} 之後若有分類或細項路由，可接在這裡，例如：{% url 'courses:detail' ... %} {% endcomment %}
           </div>
         </li>
 
-        {% comment %} Product Dropdown {% endcomment %}
+        {% comment %} 商品 Dropdown（待 product 路由定案後替換 href） {% endcomment %}
         <li class="nav-item dropdown">
           <a
             class="nav-link dropdown-toggle font-weight-bold"
@@ -54,10 +53,10 @@
             aria-haspopup="true"
             aria-expanded="false"
           >
-            product
+            商品
           </a>
           <div class="dropdown-menu" aria-labelledby="productDropdown">
-            {% comment %} 若 product app 已有 URL name，可改為 {% url 'product:...' %} {% endcomment %}
+            <a class="dropdown-item font-weight-bold" href="{% url 'courses:home' %}">全部商品</a>
           </div>
         </li>
       </ul>
@@ -65,23 +64,26 @@
       {% comment %} 右側登入／登出狀態區 {% endcomment %}
       <ul class="navbar-nav ml-auto align-items-lg-center">
         {% if user.is_authenticated %}
-          <li class="nav-item mr-lg-2 {% if 'accounts/dashboard' in request.path %}active{% endif %}">
-            <a class="nav-link font-weight-bold" href="{% url 'accounts:dashboard' %}">
+          {% url 'accounts:dashboard' as dashboard_url %}
+          <li class="nav-item mr-lg-2 {% if request.path == dashboard_url %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{{ dashboard_url }}">
               歡迎 {{ user.username }}
             </a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item mt-2 mt-lg-0">
             <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
               {% csrf_token %}
-              <button type="submit" class="btn btn-outline-secondary btn-sm font-weight-bold">登出</button>
+              <button type="submit" class="btn btn-outline-light btn-sm font-weight-bold">登出</button>
             </form>
           </li>
         {% else %}
-          <li class="nav-item mr-lg-2 {% if 'accounts/register' in request.path %}active{% endif %}">
-            <a class="nav-link font-weight-bold" href="{% url 'accounts:register' %}">註冊</a>
+          {% url 'accounts:register' as register_url %}
+          {% url 'accounts:login' as login_url %}
+          <li class="nav-item mr-lg-2 {% if request.path == register_url %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{{ register_url }}">註冊</a>
           </li>
-          <li class="nav-item {% if 'accounts/login' in request.path %}active{% endif %}">
-            <a class="nav-link font-weight-bold" href="{% url 'accounts:login' %}">登入</a>
+          <li class="nav-item {% if request.path == login_url %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{{ login_url }}">登入</a>
           </li>
         {% endif %}
       </ul>

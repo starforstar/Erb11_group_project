@@ -2,91 +2,95 @@ from django.conf import settings
 from django.db import models
 
 
-class CharityOrganization(models.Model):
-    name = models.CharField(max_length=200)
-    description = models.TextField(blank=True)
-    contact_email = models.EmailField(blank=True)
-    whatsapp = models.CharField(max_length=30, blank=True)
-    address = models.CharField(max_length=255, blank=True)
-    is_active = models.BooleanField(default=True)
+class Organization(models.Model):
+    name = models.CharField(max_length=100, verbose_name="機構名稱")
+    description = models.TextField(blank=True, verbose_name="機構簡介")
 
     def __str__(self):
         return self.name
 
 
-class Artisan(models.Model):
+class Tutor(models.Model):
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name="artisan",
+        on_delete=models.SET_NULL,
         null=True,
         blank=True,
+        related_name="tutor_profile",
+        verbose_name="關聯帳號",
     )
-    display_name = models.CharField(max_length=120)
-    specialty = models.CharField(max_length=120, blank=True)
-    specialty_type = models.CharField(max_length=80, blank=True)
-    bio = models.TextField(blank=True)
-    is_verified = models.BooleanField(default=False)
+    name = models.CharField(max_length=100, verbose_name="導師名稱")
+    bio = models.TextField(blank=True, verbose_name="導師簡介")
 
     def __str__(self):
-        return self.display_name
+        return self.name
 
 
 class Course(models.Model):
-    STATUS_CHOICES = [
-        ("open", "開放報名"),
-        ("full", "已滿"),
-        ("closed", "已結束"),
-    ]
-
-    title = models.CharField(max_length=200)
-    description = models.TextField()
-    category = models.CharField(max_length=80, blank=True)
-    location = models.CharField(max_length=200, blank=True)
-    start_at = models.DateTimeField()
-    end_at = models.DateTimeField()
-    capacity = models.PositiveIntegerField(default=10)
-    fee = models.DecimalField(max_digits=8, decimal_places=2, default=0)
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="open")
     organization = models.ForeignKey(
-        CharityOrganization,
+        Organization,
         on_delete=models.CASCADE,
         related_name="courses",
+        verbose_name="所屬機構",
     )
-    artisan = models.ForeignKey(
-        Artisan,
-        on_delete=models.CASCADE,
+    tutor = models.ForeignKey(
+        Tutor,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="courses",
+        verbose_name="授課導師",
     )
+    title = models.CharField(max_length=200, verbose_name="課程名稱")
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        verbose_name="課程價格",
+    )
+    capacity = models.PositiveIntegerField(
+        default=30,
+        verbose_name="名額上限",
+    )
+    is_active = models.BooleanField(default=True, verbose_name="是否開放報名")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="建立時間")
 
     def __str__(self):
         return self.title
 
 
 class Enrollment(models.Model):
-    STATUS_CHOICES = [
-        ("pending", "待確認"),
-        ("confirmed", "已確認"),
-        ("cancelled", "已取消"),
-    ]
+    class Status(models.TextChoices):
+        PENDING = "pending", "待確認／待付款"
+        CONFIRMED = "confirmed", "已報名成功"
+        CANCELLED = "cancelled", "已取消"
 
-    user = models.ForeignKey(
+    student = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="enrollments",
+        verbose_name="學生",
     )
     course = models.ForeignKey(
         Course,
         on_delete=models.CASCADE,
         related_name="enrollments",
+        verbose_name="課程",
     )
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
-    note = models.TextField(blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+        verbose_name="報名狀態",
+    )
+    enrolled_at = models.DateTimeField(auto_now_add=True, verbose_name="報名時間")
 
     class Meta:
-        unique_together = ("user", "course")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["student", "course"],
+                name="unique_student_course_enrollment",
+            )
+        ]
 
     def __str__(self):
-        return f"{self.user} → {self.course}"
+        return f"{self.student.username} - {self.course.title} ({self.get_status_display()})"
