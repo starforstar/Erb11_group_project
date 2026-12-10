@@ -1,10 +1,90 @@
-<header class="site-header">
-        <div class="container nav">
-            <a class="logo" href="{% url 'home' %}">CraftLink <span>手作社</span></a>
-            <nav>
-                <a href="{% url 'home' %}">首頁</a>
-                <a href="{% url 'course_list' %}">興趣班</a>
-                <a href="/admin/">管理後台</a>
-            </nav>
-        </div>
-    </header>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'courses:home' %}">
+      CraftLink <span>手作社</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+     {% comment %} 左側主選單 {% endcomment %}
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item {% if request.resolver_match.view_name == 'courses:home' %}active{% endif %}">
+          <a class="nav-link font-weight-bold" href="{% url 'courses:home' %}">首頁</a>
+        </li>
+
+        {% comment %} 興趣班 Dropdown {% endcomment %}
+        <li class="nav-item dropdown {% if 'courses' in request.path and request.resolver_match.view_name != 'courses:home' %}active{% endif %}">
+          <a
+            class="nav-link dropdown-toggle font-weight-bold"
+            href="#"
+            id="coursesDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            興趣班
+          </a>
+          <div class="dropdown-menu" aria-labelledby="coursesDropdown">
+            <a class="dropdown-item font-weight-bold" href="{% url 'courses:course_list' %}">全部興趣班</a>
+            {% comment %} 之後若有分類或細項路由，可接在這裡，例如：{% url 'courses:detail' ... %} {% endcomment %}
+          </div>
+        </li>
+
+        {% comment %} Product Dropdown {% endcomment %}
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle font-weight-bold"
+            href="#"
+            id="productDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            product
+          </a>
+          <div class="dropdown-menu" aria-labelledby="productDropdown">
+            {% comment %} 若 product app 已有 URL name，可改為 {% url 'product:...' %} {% endcomment %}
+          </div>
+        </li>
+      </ul>
+
+      {% comment %} 右側登入／登出狀態區 {% endcomment %}
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        {% if user.is_authenticated %}
+          <li class="nav-item mr-lg-2 {% if 'accounts/dashboard' in request.path %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{% url 'accounts:dashboard' %}">
+              歡迎 {{ user.username }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-secondary btn-sm font-weight-bold">登出</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item mr-lg-2 {% if 'accounts/register' in request.path %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{% url 'accounts:register' %}">註冊</a>
+          </li>
+          <li class="nav-item {% if 'accounts/login' in request.path %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{% url 'accounts:login' %}">登入</a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

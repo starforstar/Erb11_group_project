@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create account</h1>
+
+{% include 'partials/_alert.html' %} 
+
+<form method="post">
+  {% csrf_token %}
+  <div>
+    <label for="id_first_name">First name</label>
+    <input id="id_first_name" type="text" name="first_name" value="{{ request.POST.first_name|default:'' }}" required>
+  </div>
+  <div>
+    <label for="id_last_name">Last name</label>
+    <input id="id_last_name" type="text" name="last_name" value="{{ request.POST.last_name|default:'' }}" required>
+  </div>
+  <div>
+    <label for="id_username">Username</label>
+    <input id="id_username" type="text" name="username" value="{{ request.POST.username|default:'' }}" required>
+  </div>
+  <div>
+    <label for="id_email">Email</label>
+    <input id="id_email" type="email" name="email" value="{{ request.POST.email|default:'' }}" required>
+  </div>
+  <div>
+    <label for="id_password">Password</label>
+    <input id="id_password" type="password" name="password" required>
+  </div>
+  <div>
+    <label for="id_password2">Confirm password</label>
+    <input id="id_password2" type="password" name="password2" required>
+  </div>
+  <div>
+    <label for="id_captcha">Are you human? What is {{ register_number_a }} + {{ register_number_b }}?</label>
+    <input id="id_captcha" type="number" name="register_number_answer" required>
+  </div>
+  <button type="submit">Create account</button>
+</form>
+
+<p>Already have an account? <a href="{% url 'accounts:login' %}">Login</a></p>
+{% endblock %}
