@@ -1,10 +1,92 @@
-<header class="site-header">
-        <div class="container nav">
-            <a class="logo" href="{% url 'home' %}">CraftLink <span>手作社</span></a>
-            <nav>
-                <a href="{% url 'home' %}">首頁</a>
-                <a href="{% url 'course_list' %}">興趣班</a>
-                <a href="/admin/">管理後台</a>
-            </nav>
-        </div>
-    </header>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'courses:home' %}">
+      CraftLink <span>手作社</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      {% comment %} 左側主選單 {% endcomment %}
+      <ul class="navbar-nav mr-auto">
+        {% url 'courses:home' as home_url %}
+        <li class="nav-item {% if request.path == home_url %}active{% endif %}">
+          <a class="nav-link font-weight-bold" href="{{ home_url }}">首頁</a>
+        </li>
+
+        {% comment %} 興趣班 Dropdown {% endcomment %}
+        <li class="nav-item dropdown {% if 'courses' in request.path and request.path != home_url %}active{% endif %}">
+          <a
+            class="nav-link dropdown-toggle font-weight-bold"
+            href="#"
+            id="coursesDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            興趣班
+          </a>
+          <div class="dropdown-menu" aria-labelledby="coursesDropdown">
+            <a class="dropdown-item font-weight-bold" href="{% url 'courses:course_list' %}">全部興趣班</a>
+          </div>
+        </li>
+
+        {% comment %} 商品 Dropdown（待 product 路由定案後替換 href） {% endcomment %}
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle font-weight-bold"
+            href="#"
+            id="productDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            商品
+          </a>
+          <div class="dropdown-menu" aria-labelledby="productDropdown">
+            <a class="dropdown-item font-weight-bold" href="{% url 'courses:home' %}">全部商品</a>
+          </div>
+        </li>
+      </ul>
+
+      {% comment %} 右側登入／登出狀態區 {% endcomment %}
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        {% if user.is_authenticated %}
+          {% url 'accounts:dashboard' as dashboard_url %}
+          <li class="nav-item mr-lg-2 {% if request.path == dashboard_url %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{{ dashboard_url }}">
+              歡迎 {{ user.username }}
+            </a>
+          </li>
+          <li class="nav-item mt-2 mt-lg-0">
+            <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-light btn-sm font-weight-bold">登出</button>
+            </form>
+          </li>
+        {% else %}
+          {% url 'accounts:register' as register_url %}
+          {% url 'accounts:login' as login_url %}
+          <li class="nav-item mr-lg-2 {% if request.path == register_url %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{{ register_url }}">註冊</a>
+          </li>
+          <li class="nav-item {% if request.path == login_url %}active{% endif %}">
+            <a class="nav-link font-weight-bold" href="{{ login_url }}">登入</a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
