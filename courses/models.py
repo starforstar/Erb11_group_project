@@ -5,7 +5,9 @@ from django.db import models
 class Organization(models.Model):
     name = models.CharField(max_length=100, verbose_name="機構名稱")
     description = models.TextField(blank=True, verbose_name="機構簡介")
-
+    contact = models.CharField(max_length=30, blank=True,verbose_name="聯絡電話")
+    address = models.CharField(max_length=100, blank=True,verbose_name="地址")
+    
     def __str__(self):
         return self.name
 
@@ -54,6 +56,11 @@ class Course(models.Model):
     is_active = models.BooleanField(default=True, verbose_name="是否開放報名")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="建立時間")
 
+    location = models.CharField(max_length=200, blank=True, verbose_name="上課地點")
+    course_description = models.TextField(blank=True, verbose_name="課程說明")
+    start_time = models.DateField(null=True, blank=True, verbose_name="開課日期")   
+    end_time = models.DateField(null=True, blank=True, verbose_name="結束日期")
+
     def __str__(self):
         return self.title
 
@@ -63,6 +70,12 @@ class Enrollment(models.Model):
         PENDING = "pending", "待確認／待付款"
         CONFIRMED = "confirmed", "已報名成功"
         CANCELLED = "cancelled", "已取消"
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+        verbose_name="報名狀態",
+    )
 
     student = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -76,14 +89,8 @@ class Enrollment(models.Model):
         related_name="enrollments",
         verbose_name="課程",
     )
-    status = models.CharField(
-        max_length=20,
-        choices=Status.choices,
-        default=Status.PENDING,
-        verbose_name="報名狀態",
-    )
     enrolled_at = models.DateTimeField(auto_now_add=True, verbose_name="報名時間")
-
+    
     class Meta:
         constraints = [
             models.UniqueConstraint(

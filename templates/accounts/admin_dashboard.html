@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block content %}
+<div class="craft-warm-page">
 <div class="container py-4">
   <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
     <div>
@@ -11,7 +12,9 @@
       切換檢視一般會員中心
     </a>
   </div>
-{% include 'partials/_alert.html' %}
+
+  {% include 'partials/_alert.html' %}
+
   <!-- 1. 總覽統計卡片 -->
   <div class="row mb-4">
     <div class="col-6 col-md-3 mb-3">
@@ -69,6 +72,20 @@
               <label for="{{ course_form.title.id_for_label }}">{{ course_form.title.label }}</label>
               {{ course_form.title }}
             </div>
+            <div class="form-group">
+              <label for="{{ course_form.location.id_for_label }}">{{ course_form.location.label }}（選填）</label>
+              {{ course_form.location }}
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="{{ course_form.start_time.id_for_label }}">{{ course_form.start_time.label }}（選填）</label>
+                {{ course_form.start_time }}
+              </div>
+              <div class="form-group col-md-6">
+                <label for="{{ course_form.end_time.id_for_label }}">{{ course_form.end_time.label }}（選填）</label>
+                {{ course_form.end_time }}
+              </div>
+            </div>
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="{{ course_form.price.id_for_label }}">{{ course_form.price.label }}</label>
@@ -78,6 +95,10 @@
                 <label for="{{ course_form.capacity.id_for_label }}">{{ course_form.capacity.label }}</label>
                 {{ course_form.capacity }}
               </div>
+            </div>
+            <div class="form-group">
+              <label for="{{ course_form.course_description.id_for_label }}">{{ course_form.course_description.label }}（選填）</label>
+              {{ course_form.course_description }}
             </div>
             <div class="form-group form-check">
               {{ course_form.is_active }}
@@ -107,6 +128,18 @@
               {{ product_form.product_type }}
               <small id="js-delivery-hint" class="form-text text-muted"></small>
             </div>
+            {% if product_form.course %}
+              <div class="form-group">
+                <label for="{{ product_form.course.id_for_label }}">{{ product_form.course.label }}（選填）</label>
+                {{ product_form.course }}
+              </div>
+            {% endif %}
+            {% if product_form.courier %}
+              <div class="form-group">
+                <label for="{{ product_form.courier.id_for_label }}">{{ product_form.courier.label }}（選填）</label>
+                {{ product_form.courier }}
+              </div>
+            {% endif %}
             <div class="form-row">
               <div class="form-group col-md-6">
                 <label for="{{ product_form.price.id_for_label }}">{{ product_form.price.label }}</label>
@@ -116,12 +149,6 @@
                 <label for="{{ product_form.stock.id_for_label }}">{{ product_form.stock.label }}</label>
                 {{ product_form.stock }}
               </div>
-            </div>
-            <div class="form-group form-check">
-              {{ product_form.requires_delivery }}
-              <label class="form-check-label" for="{{ product_form.requires_delivery.id_for_label }}">
-                {{ product_form.requires_delivery.label }}
-              </label>
             </div>
             <div class="form-group form-check">
               {{ product_form.is_active }}
@@ -147,6 +174,7 @@
               <tr>
                 <th>課程名稱</th>
                 <th>機構 / 導師</th>
+                <th>日期 / 地點</th>
                 <th>價格</th>
                 <th>名額</th>
                 <th>狀態</th>
@@ -160,6 +188,14 @@
                   <td>
                     {{ course.organization.name }}
                     {% if course.tutor %}／{{ course.tutor.name }}{% endif %}
+                  </td>
+                  <td>
+                    {% if course.start_time or course.end_time %}
+                      {{ course.start_time|default:"—" }} ～ {{ course.end_time|default:"—" }}
+                    {% else %}
+                      日期待定
+                    {% endif %}
+                    {% if course.location %}<br><small class="text-muted">{{ course.location }}</small>{% endif %}
                   </td>
                   <td>＄{{ course.price }}</td>
                   <td>{{ course.capacity }}</td>
@@ -206,9 +242,10 @@
               <tr>
                 <th>商品名稱</th>
                 <th>類型</th>
+                <th>關聯課程</th>
+                <th>配送方式</th>
                 <th>單價</th>
                 <th>庫存</th>
-                <th>配送</th>
                 <th>狀態</th>
                 <th class="text-right">操作</th>
               </tr>
@@ -218,9 +255,18 @@
                 <tr>
                   <td>{{ product.name }}</td>
                   <td>{{ product.get_product_type_display }}</td>
+                  <td>{{ product.course.title|default:"—" }}</td>
+                  <td>
+                    {% if product.courier %}
+                      {{ product.get_courier_display }}
+                    {% elif product.requires_delivery %}
+                      需配送（未指定物流）
+                    {% else %}
+                      免配送
+                    {% endif %}
+                  </td>
                   <td>＄{{ product.price }}</td>
                   <td>{{ product.stock }}</td>
-                  <td>{% if product.requires_delivery %}需配送{% else %}免配送{% endif %}</td>
                   <td>
                     {% if product.is_active %}
                       <span class="badge badge-success">上架中</span>
@@ -252,6 +298,7 @@
       {% endif %}
     </div>
   </div>
+</div>
 </div>
   <script src="{% static 'js/admin_dashboard.js' %}"></script>
 {% endblock %}

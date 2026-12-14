@@ -9,5 +9,5 @@ document.addEventListener("DOMContentLoaded", function () {
         $(this).remove();
       });
     });
-  }, 5000); // 5秒後自動關閉
+  }, 3000); // 5秒後自動關閉
 });

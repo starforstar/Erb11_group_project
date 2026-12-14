@@ -7,14 +7,33 @@ class Product(models.Model):
     class ProductType(models.TextChoices):
         TEXTBOOK = "textbook", "教材"
         MERCHANDISE = "merchandise", "周邊商品"
-
-    name = models.CharField(max_length=200, verbose_name="商品名稱")
     product_type = models.CharField(
         max_length=20,
         choices=ProductType.choices,
         default=ProductType.TEXTBOOK,
         verbose_name="商品類型",
     )
+        
+    class Courier(models.TextChoices):
+        SF_EXPRESS = "sf_express", "順豐運輸"
+        YTO_EXPRESS = "yto_express", "圓通速遞"
+        HK_POST = "hk_post", "香港郵政"
+    courier = models.CharField(
+        max_length=20,
+        choices=Courier.choices,
+        blank=True,
+        verbose_name="配送公司",
+        )
+    
+    course = models.ForeignKey(
+        Course,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="products",
+        verbose_name="關聯課程",
+    )
+    name = models.CharField(max_length=200, verbose_name="商品名稱")
     price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -26,7 +45,7 @@ class Product(models.Model):
         verbose_name="是否需要物流配送",
     )
     is_active = models.BooleanField(default=True, verbose_name="是否上架")
-
+    
     def __str__(self):
         return self.name
 
@@ -37,18 +56,18 @@ class Order(models.Model):
         PAID = "paid", "已付款"
         CANCELLED = "cancelled", "已取消"
         COMPLETED = "completed", "已完成"
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+        verbose_name="訂單狀態",
+    )
 
     buyer = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="orders",
         verbose_name="訂購人",
-    )
-    status = models.CharField(
-        max_length=20,
-        choices=Status.choices,
-        default=Status.PENDING,
-        verbose_name="訂單狀態",
     )
     total_amount = models.DecimalField(
         max_digits=10,
@@ -58,7 +77,7 @@ class Order(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="下單時間")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="更新時間")
-
+    
     def __str__(self):
         return f"Order #{self.pk} - {self.buyer.username} ({self.get_status_display()})"
 
@@ -98,7 +117,7 @@ class OrderItem(models.Model):
     @property
     def subtotal(self):
         return self.unit_price * self.quantity
-
+    
     def __str__(self):
         target = self.product.name if self.product else (self.course.title if self.course else "未指定項目")
         return f"{target} x {self.quantity}"
@@ -110,7 +129,13 @@ class PaymentGateway(models.Model):
         SUCCESS = "success", "付款成功"
         FAILED = "failed", "付款失敗"
         REFUNDED = "refunded", "已退款"
-
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.INITIATED,
+        verbose_name="付款狀態",
+    )
+    
     order = models.ForeignKey(
         Order,
         on_delete=models.CASCADE,
@@ -128,12 +153,6 @@ class PaymentGateway(models.Model):
         decimal_places=2,
         verbose_name="交易金額",
     )
-    status = models.CharField(
-        max_length=20,
-        choices=Status.choices,
-        default=Status.INITIATED,
-        verbose_name="付款狀態",
-    )
     paid_at = models.DateTimeField(null=True, blank=True, verbose_name="付款完成時間")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="建立時間")
 
@@ -147,7 +166,13 @@ class Delivery(models.Model):
         SHIPPED = "shipped", "已出貨"
         DELIVERED = "delivered", "已送達"
         RETURNED = "returned", "已退回"
-
+    status = models.CharField(
+            max_length=20,
+            choices=Status.choices,
+            default=Status.PREPARING,
+            verbose_name="配送狀態",
+        )
+    
     order = models.OneToOneField(
         Order,
         on_delete=models.CASCADE,
@@ -162,13 +187,7 @@ class Delivery(models.Model):
         blank=True,
         verbose_name="物流追蹤單號",
     )
-    status = models.CharField(
-        max_length=20,
-        choices=Status.choices,
-        default=Status.PREPARING,
-        verbose_name="配送狀態",
-    )
     shipped_at = models.DateTimeField(null=True, blank=True, verbose_name="出貨時間")
-
+    
     def __str__(self):
         return f"Delivery for Order #{self.order_id} - {self.get_status_display()}"
