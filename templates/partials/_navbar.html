@@ -65,6 +65,16 @@
       <ul class="navbar-nav ml-auto align-items-lg-center">
         {% if user.is_authenticated %}
           {% url 'accounts:dashboard' as dashboard_url %}
+          {% url 'accounts:admin_dashboard' as admin_dashboard_url %}
+
+          {% if user.role == "admin" or user.is_staff or user.is_superuser %}
+            <li class="nav-item mr-lg-2 {% if request.path == admin_dashboard_url %}active{% endif %}">
+              <a class="nav-link font-weight-bold" href="{{ admin_dashboard_url }}">
+                管理後台
+              </a>
+            </li>
+          {% endif %}
+
           <li class="nav-item mr-lg-2 {% if request.path == dashboard_url %}active{% endif %}">
             <a class="nav-link font-weight-bold" href="{{ dashboard_url }}">
               歡迎 {{ user.username }}
