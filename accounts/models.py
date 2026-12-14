@@ -1,30 +1,21 @@
-from django.conf import settings
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 
 
-class Profile(models.Model):
-    ROLE_CHOICES = [
-        ("student", "社區學員"),
-        ("artisan", "手作達人"),
-        ("charity", "慈善機構職員"),
-        ("admin", "管理員"),
-    ]
+class CustomUser(AbstractUser):
+    class Role(models.TextChoices):
+        STUDENT = "student", "學生"
+        TUTOR = "tutor", "導師"
+        ADMIN = "admin", "管理員"
 
-    user = models.OneToOneField(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name="profile",
-    )
-    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="student")
-    phone = models.CharField(max_length=20, blank=True)
-    bio = models.TextField(blank=True)
-    organization = models.ForeignKey(
-        "courses.CharityOrganization",
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name="staff_profiles",
+    email = models.EmailField(unique=True, verbose_name="電子郵件")
+    phone = models.CharField(max_length=20, blank=True, verbose_name="聯絡電話")
+    role = models.CharField(
+        max_length=20,
+        choices=Role.choices,
+        default=Role.STUDENT,
+        verbose_name="角色",
     )
 
     def __str__(self):
-        return f"{self.user.username} ({self.role})"
+        return f"{self.username} ({self.get_role_display()})"

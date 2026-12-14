@@ -1,56 +1,69 @@
-:root {
-    --bg: #f6f1e8;
-    --ink: #1f1a14;
-    --muted: #6b5e4e;
-    --accent: #c45c26;
-    --card: #fffdf8;
-    --border: #e6dccb;
+.login-box {
+  min-height: calc(100vh - 110px); /* 減去 navbar 和 footer 的總高度 */
 }
 
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    font-family: "Noto Sans TC", "PingFang HK", sans-serif;
-    background: linear-gradient(180deg, #f6f1e8, #efe6d6);
-    color: var(--ink);
-    line-height: 1.6;
-    min-height: 100vh;
+
+.login-right-panel {
+  overflow: hidden;      /* 防止 kenburns 缩放溢出 */
 }
-.container { width: min(960px, 92%); margin: 0 auto; }
-.site-header {
-    background: rgba(255,253,248,0.9);
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0;
+
+.login-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: kenburns 20s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
 }
-.nav {
-    display: flex; justify-content: space-between; align-items: center;
-    min-height: 64px; gap: 1rem;
+
+/* 半透明遮罩，保证表单文字可读（可调透明度） */
+.login-bg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
 }
-.logo { font-weight: 700; text-decoration: none; color: var(--ink); }
-.logo span { color: var(--accent); }
-nav a {
-    margin-left: 1rem; color: var(--muted); text-decoration: none; font-size: 0.95rem;
+
+/* 内容层必须在背景之上，且能点击 */
+.login-content-layer {
+  position: relative;
+  z-index: 1;
 }
-nav a:hover { color: var(--accent); }
-main { padding: 2rem 0 3rem; }
-.hero {
-    padding: 2.5rem 0 1.5rem;
+
+@keyframes kenburns {
+  from { transform: scale(1) translate(0, 0); }
+  to   { transform: scale(1.12) translate(-3%, -2%); }
 }
-.hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.5rem; }
-.hero p { color: var(--muted); max-width: 40rem; }
-.btn {
-    display: inline-block; margin-top: 0.5rem;
-    background: var(--accent); color: white; text-decoration: none;
-    padding: 0.7rem 1.1rem; border-radius: 8px;
+
+#loginLeftImg {
+  transition: opacity 0.6s ease-in-out;
 }
-.card-list { display: grid; gap: 1rem; }
-.card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 1rem 1.1rem;
+
+.register-bg {
+  position: relative;
+  min-height: calc(100vh - 56px);
+  background-color: #1e293b;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
-.site-footer {
-    border-top: 1px solid var(--border); padding: 1.2rem 0; color: var(--muted); font-size: 0.9rem;
+
+@media (max-width: 768px) {
+  .register-bg {
+    background-attachment: scroll;
+  }
 }
-@media (min-width: 720px) {
-    .card-list { grid-template-columns: 1fr 1fr; }
+
+  .register-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(6px);
+  }
+
+  .site-footer {
+  padding: 16px 0;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
 }
