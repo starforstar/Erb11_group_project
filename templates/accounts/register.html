@@ -20,89 +20,47 @@
 
             <form method="post" id="registerForm">
               {% csrf_token %}
-              {{ form.non_field_errors }}
-
-              <div class="row g-3 mb-3">
-                <div class="col-md-6">
-                  <label for="id_last_name" class="form-label">姓氏</label>
-                  <input
-                    id="id_last_name"
-                    type="text"
-                    name="last_name"
-                    class="form-control"
-                    value="{{ request.POST.last_name|default:'' }}"
-                    autocomplete="family-name"
-                    placeholder="輸入你的姓氏"
-                    required
-                  >
-                </div>
-                <div class="col-md-6">
-                  <label for="id_first_name" class="form-label">名字</label>
-                  <input
-                    id="id_first_name"
-                    type="text"
-                    name="first_name"
-                    class="form-control"
-                    value="{{ request.POST.first_name|default:'' }}"
-                    autocomplete="given-name"
-                    placeholder="輸入你的名字"
-                    required
-                  >
-                </div>
+              <!-- 顯示表單非欄位錯誤 -->
+            {{ form.non_field_errors }}
+  
+            <!-- 名字與姓氏 -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label">姓氏</label>
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
               </div>
+
+              <div class="col-md-6">
+                <label class="form-label">名字</label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+              </div>
+            </div>
 
               <div class="mb-3">
                 <label for="id_username" class="form-label">使用者名稱</label>
-                <input
-                  id="id_username"
-                  type="text"
-                  name="username"
-                  class="form-control"
-                  value="{{ request.POST.username|default:'' }}"
-                  autocomplete="username"
-                  placeholder="輸入你的使用者名稱"
-                  required
-                >
+                {{ form.username }}
+                {{ form.username.errors }}
               </div>
 
               <div class="mb-3">
                 <label for="id_email" class="form-label">Email</label>
-                <input
-                  id="id_email"
-                  type="email"
-                  name="email"
-                  class="form-control"
-                  value="{{ request.POST.email|default:'' }}"
-                  autocomplete="email"
-                  placeholder="輸入你的Email"
-                  required
-                >
+                {{ form.email }}
+                {{ form.email.errors }}
               </div>
 
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
-                  <label for="id_password" class="form-label">密碼</label>
-                  <input
-                    id="id_password"
-                    type="password"
-                    name="password"
-                    class="form-control"
-                    autocomplete="new-password"
-                    placeholder="輸入你的密碼"
-                    required
-                  >
+                  <label for="id_password1" class="form-label">密碼</label>
+                  {{ form.password1 }}
+                  {{ form.password1.errors }}
+
                 </div>
                 <div class="col-md-6">
                   <label for="id_password2" class="form-label">確認密碼</label>
-                  <input
-                    id="id_password2"
-                    type="password"
-                    name="password2"
-                    class="form-control"
-                    autocomplete="new-password"
-                    placeholder="再次輸入你的密碼"
-                    required
-                  >
+                  {{ form.password2 }}
+                  {{ form.password2.errors }}
                 </div>
               </div>
 
@@ -112,8 +70,9 @@
                   <br/>
                   {{ register_number_a }} + {{ register_number_b }} 的總和是 ?
                 </label>
+                <!-- 新增這行，把加密的 Token 傳給後端 -->
+                <input type="hidden" name="captcha_token" value="{{ captcha_token }}">
                 <input
-                  id="id_captcha"
                   type="number"
                   name="register_number_answer"
                   class="form-control"
@@ -139,4 +98,5 @@
     </div>
   </div>
 </div>
+<script src="{% static 'js/register-bg.js' %}"></script>
 {% endblock %}

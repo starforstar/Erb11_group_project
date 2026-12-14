@@ -1,4 +1,37 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>test</h1>
+{% include 'partials/_alert.html' %}
+{% if enrollments %}
+  {% for item in enrollments %}
+    <div>
+      <strong>{{ item.course.title }}</strong>
+      <span>狀態：{{ item.get_status_display }}</span>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>
+    你目前還沒有報名任何課程，快去看看感興趣的課程吧！
+    <a href="{% url 'courses:home' %}">前往課程列表</a>
+  </p>
+{% endif %}
+
+{% if order_cards %}
+  {% for card in order_cards %}
+    <div>
+      <strong>訂單 #{{ card.order.pk }}</strong>
+      <span>訂單狀態：{{ card.order.get_status_display }}</span>
+      <span>總金額：＄{{ card.order.total_amount }}</span>
+      {% if card.delivery %}
+        <span>配送狀態：{{ card.delivery.get_status_display }}</span>
+      {% else %}
+        <span>配送狀態：無需物流配送</span>
+      {% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <p>
+    你目前還沒有任何購買或教材訂單紀錄。
+    <a href="{% url 'courses:home' %}">前往選購商品</a>
+  </p>
+{% endif %}
 {% endblock %}
