@@ -67,3 +67,14 @@
   background: #f8f9fa;
   border-top: 1px solid #e9ecef;
 }
+
+.craft-warm-page {
+  background-color: #faf6f0;
+  color: #3b2f2f;
+  min-height: 100vh;
+}
+
+.craft-warm-page .card {
+  background-color: #ffffff;
+  border-color: #e6ddd0;
+}

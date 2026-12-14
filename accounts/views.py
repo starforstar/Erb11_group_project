@@ -195,7 +195,7 @@ def admin_dashboard_view(request):
     products = list(Product.objects.order_by("id"))
 
     course_form = CourseForm(initial={"is_active": True})
-    product_form = ProductForm(initial={"is_active": True, "requires_delivery": True})
+    product_form = ProductForm(initial={"is_active": True})
 
     context = {
         "courses": courses,

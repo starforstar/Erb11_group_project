@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 {% include 'partials/_alert.html' %}
+<div class="craft-warm-page">
 {% if enrollments %}
   {% for item in enrollments %}
     <div>
@@ -34,4 +35,5 @@
     <a href="{% url 'courses:home' %}">前往選購商品</a>
   </p>
 {% endif %}
+</div>
 {% endblock %}
