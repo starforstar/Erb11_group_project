@@ -59,6 +59,10 @@
             <a class="dropdown-item font-weight-bold" href="{% url 'courses:home' %}">全部商品</a>
           </div>
         </li>
+        {% url 'courses:organization' as organization_url %}
+         <li class="nav-item {% if request.path == organization_url %}active{% endif %}">
+          <a class="nav-link font-weight-bold" href="{{ organization_url }}">參加組織</a>
+        </li>
       </ul>
 
       {% comment %} 右側登入／登出狀態區 {% endcomment %}

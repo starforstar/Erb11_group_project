@@ -7,7 +7,8 @@ class Organization(models.Model):
     description = models.TextField(blank=True, verbose_name="機構簡介")
     contact = models.CharField(max_length=30, blank=True,verbose_name="聯絡電話")
     address = models.CharField(max_length=100, blank=True,verbose_name="地址")
-    
+    organization_image = models.ImageField(upload_to="organizations/", blank=True, null=True, verbose_name="圖片")
+
     def __str__(self):
         return self.name
 
@@ -60,6 +61,7 @@ class Course(models.Model):
     course_description = models.TextField(blank=True, verbose_name="課程說明")
     start_time = models.DateField(null=True, blank=True, verbose_name="開課日期")   
     end_time = models.DateField(null=True, blank=True, verbose_name="結束日期")
+    course_image = models.ImageField(upload_to="courses/", blank=True, null=True, verbose_name="圖片")
 
     def __str__(self):
         return self.title

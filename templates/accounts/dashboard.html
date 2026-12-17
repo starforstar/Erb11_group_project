@@ -1,39 +1,122 @@
 {% extends "base.html" %}
 {% block content %}
-{% include 'partials/_alert.html' %}
 <div class="craft-warm-page">
-{% if enrollments %}
-  {% for item in enrollments %}
-    <div>
-      <strong>{{ item.course.title }}</strong>
-      <span>狀態：{{ item.get_status_display }}</span>
+  <div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="mb-1">我的會員中心</h2>
+        <p class="text-muted mb-0">查看你的課程報名紀錄與教材／周邊商品訂單狀態</p>
+      </div>
+      <div class="mt-2 mt-md-0">
+        <a href="{% url 'courses:home' %}" class="btn btn-outline-secondary btn-sm mr-2">
+          前往課程與商品首頁
+        </a>
+        {% if request.user.is_staff or request.user.is_superuser %}
+          <a href="{% url 'accounts:admin_dashboard' %}" class="btn btn-primary btn-sm">
+            前往管理員儀表板
+          </a>
+        {% endif %}
+      </div>
     </div>
-  {% endfor %}
-{% else %}
-  <p>
-    你目前還沒有報名任何課程，快去看看感興趣的課程吧！
-    <a href="{% url 'courses:home' %}">前往課程列表</a>
-  </p>
-{% endif %}
 
-{% if order_cards %}
-  {% for card in order_cards %}
-    <div>
-      <strong>訂單 #{{ card.order.pk }}</strong>
-      <span>訂單狀態：{{ card.order.get_status_display }}</span>
-      <span>總金額：＄{{ card.order.total_amount }}</span>
-      {% if card.delivery %}
-        <span>配送狀態：{{ card.delivery.get_status_display }}</span>
-      {% else %}
-        <span>配送狀態：無需物流配送</span>
-      {% endif %}
+    {% include 'partials/_alert.html' %}
+
+    <!-- 區塊一：我的課程報名（可依需求與下方訂單區塊對調先後順序） -->
+    <div class="card mb-4">
+      <div class="card-header font-weight-bold d-flex justify-content-between align-items-center">
+        <span>我的課程報名</span>
+        <span class="badge badge-light">{{ enrollments|length }} 筆</span>
+      </div>
+      <div class="card-body p-0">
+        {% if enrollments %}
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="thead-light">
+                <tr>
+                  <th>課程名稱</th>
+                  <th>上課日期 / 地點</th>
+                  <th>報名狀態</th>
+                  <th>報名時間</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in enrollments %}
+                  <tr>
+                    <td class="font-weight-bold">{{ item.course.title }}</td>
+                    <td>
+                      {% if item.course.start_time or item.course.end_time %}
+                        {{ item.course.start_time|default:"—" }} ～ {{ item.course.end_time|default:"—" }}
+                      {% else %}
+                        日期待定
+                      {% endif %}
+                      {% if item.course.location %}
+                        <br><small class="text-muted">{{ item.course.location }}</small>
+                      {% endif %}
+                    </td>
+                    <td>
+                      <span class="badge badge-info">{{ item.get_status_display }}</span>
+                    </td>
+                    <td>{{ item.enrolled_at|date:"Y-m-d H:i" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="p-4 text-muted">
+            你目前還沒有報名任何課程，快去看看感興趣的課程吧！
+            <a href="{% url 'courses:home' %}" class="ml-1">前往課程列表</a>
+          </div>
+        {% endif %}
+      </div>
     </div>
-  {% endfor %}
-{% else %}
-  <p>
-    你目前還沒有任何購買或教材訂單紀錄。
-    <a href="{% url 'courses:home' %}">前往選購商品</a>
-  </p>
-{% endif %}
+
+    <!-- 區塊二：我的商品與教材訂單 -->
+    <div class="card">
+      <div class="card-header font-weight-bold d-flex justify-content-between align-items-center">
+        <span>我的商品訂單</span>
+        <span class="badge badge-light">{{ order_cards|length }} 筆</span>
+      </div>
+      <div class="card-body p-0">
+        {% if order_cards %}
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="thead-light">
+                <tr>
+                  <th>訂單編號</th>
+                  <th>訂單狀態</th>
+                  <th>總金額</th>
+                  <th>配送狀態</th>
+                  <th>下單時間</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for card in order_cards %}
+                  <tr>
+                    <td class="font-weight-bold">#{{ card.order.pk }}</td>
+                    <td>{{ card.order.get_status_display }}</td>
+                    <td>＄{{ card.order.total_amount }}</td>
+                    <td>
+                      {% if card.delivery %}
+                        {{ card.delivery.get_status_display }}
+                      {% else %}
+                        <span class="text-muted">無需物流配送</span>
+                      {% endif %}
+                    </td>
+                    <td>{{ card.order.created_at|date:"Y-m-d H:i" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="p-4 text-muted">
+            你目前還沒有任何購買或教材訂單紀錄。
+            <a href="{% url 'courses:home' %}" class="ml-1">前往選購商品</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
 </div>
-{% endblock %}
+{% endblock %}  
