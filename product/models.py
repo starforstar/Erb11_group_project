@@ -45,6 +45,7 @@ class Product(models.Model):
         verbose_name="是否需要物流配送",
     )
     is_active = models.BooleanField(default=True, verbose_name="是否上架")
+    product_image = models.ImageField(upload_to="products/", blank=True, null=True, verbose_name="圖片")
     
     def __str__(self):
         return self.name

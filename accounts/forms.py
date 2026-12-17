@@ -2,9 +2,19 @@ from decimal import Decimal
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from .models import CustomUser
-from courses.models import Course
+from courses.models import Course, Organization
 from product.models import Product, Delivery
 
+class OrganizationForm(forms.ModelForm):
+    class Meta:
+        model = Organization
+        fields = ["name", "organization_image"]  # 依實際欄位名稱調整
+        widgets = {
+            "name": forms.TextInput(attrs={"class": "form-control"}),
+            "organization_image": forms.ClearableFileInput(
+                attrs={"class": "form-control-file", "accept": "image/*"}
+            ),
+        }
 
 class CustomUserCreationForm(UserCreationForm):
     class Meta:
@@ -70,6 +80,7 @@ class CourseForm(forms.ModelForm):
             "price",
             "capacity",
             "course_description",
+            "course_image",
             "is_active",
         ]
         widgets = {
@@ -99,6 +110,9 @@ class CourseForm(forms.ModelForm):
                     "rows": 3,
                     "placeholder": "填寫課程內容、適合對象或自備工具說明",
                 }
+            ),
+            "course_image": forms.ClearableFileInput(
+                attrs={"class": "form-control-file", "accept": "image/*"}
             ),
             "is_active": forms.CheckboxInput(attrs={"class": "form-check-input"}),
         }
@@ -134,6 +148,7 @@ class ProductForm(forms.ModelForm):
             "courier",
             "price",
             "stock",
+            "product_image",
             "is_active",
         ]
         widgets = {
@@ -148,6 +163,9 @@ class ProductForm(forms.ModelForm):
             ),
             "stock": forms.NumberInput(
                 attrs={"class": "form-control", "min": "0"}
+            ),
+            "product_image": forms.ClearableFileInput(
+                attrs={"class": "form-control-file", "accept": "image/*"}
             ),
             "is_active": forms.CheckboxInput(attrs={"class": "form-check-input"}),
         }

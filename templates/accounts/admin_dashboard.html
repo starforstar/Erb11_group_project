@@ -58,8 +58,14 @@
       <div class="card h-100">
         <div class="card-header font-weight-bold">新增課程</div>
         <div class="card-body">
-          <form method="post" action="{% url 'accounts:admin_course_create' %}" class="js-admin-create-form">
+          <form method="post" action="{% url 'accounts:admin_course_create' %}" enctype="multipart/form-data" class="js-admin-create-form">
             {% csrf_token %}
+            {% if course_form.course_image %}
+            <div class="form-group">
+            <label for="{{ course_form.course_image.id_for_label }}">{{ course_form.course_image.label }}（選填）</label>
+            {{ course_form.course_image }}
+            </div>
+            {% endif %}
             <div class="form-group">
               <label for="{{ course_form.organization.id_for_label }}">{{ course_form.organization.label }}</label>
               {{ course_form.organization }}
@@ -117,8 +123,14 @@
       <div class="card h-100">
         <div class="card-header font-weight-bold">新增商品（教材／周邊）</div>
         <div class="card-body">
-          <form method="post" action="{% url 'accounts:admin_product_create' %}" class="js-admin-create-form">
+          <form method="post" action="{% url 'accounts:admin_product_create' %}" enctype="multipart/form-data" class="js-admin-create-form">
             {% csrf_token %}
+            {% if product_form.product_image %}
+          <div class="form-group">
+          <label for="{{ product_form.product_image.id_for_label }}">{{ product_form.product_image.label }}（選填）</label>
+          {{ product_form.product_image }}
+          </div>
+          {% endif %}
             <div class="form-group">
               <label for="{{ product_form.name.id_for_label }}">{{ product_form.name.label }}</label>
               {{ product_form.name }}
@@ -207,6 +219,10 @@
                     {% endif %}
                   </td>
                   <td class="text-right">
+                    <a href="{% url 'accounts:change' %}?type=course&id={{ course.id }}"
+                       class="btn btn-sm btn-outline-dark mr-1">
+                      編輯
+                    </a>
                     <form method="post"
                           action="{% url 'accounts:toggle_course_active' course.id %}"
                           class="d-inline js-toggle-active-form"
@@ -275,6 +291,10 @@
                     {% endif %}
                   </td>
                   <td class="text-right">
+                    <a href="{% url 'accounts:change' %}?type=product&id={{ product.id }}"
+                       class="btn btn-sm btn-outline-dark mr-1">
+                      編輯
+                    </a>
                     <form method="post"
                           action="{% url 'accounts:toggle_product_active' product.id %}"
                           class="d-inline js-toggle-active-form"

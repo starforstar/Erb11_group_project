@@ -1,76 +1,68 @@
 import random
 from django.core import signing
 from django.contrib import messages
-from django.contrib.auth import get_user_model,authenticate,login,logout
+from django.contrib.auth import get_user_model, authenticate, login, logout
 from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from .forms import CustomUserCreationForm
+from .forms import CustomUserCreationForm, CourseForm, ProductForm, OrganizationForm
 from django.db.models import Prefetch
-# 如果你的 Course 和 Order 在不同 app，記得 import
-from courses.models import Enrollment, Course
+from courses.models import Enrollment, Course, Organization
 from product.models import Order, OrderItem, Product
-from .forms import CourseForm, ProductForm
 from django.http import HttpResponseForbidden
 from django.views.decorators.http import require_POST
 
 User = get_user_model()
 
+
 def register_view(request):
     if request.method == "POST":
-        # 1. 取得前端傳來的加密驗證碼字串
         captcha_token = request.POST.get("captcha_token", "")
         user_captcha = request.POST.get("register_number_answer", "").strip()
-        
+
         try:
-            # 解密並驗證（有效期為 5 分鐘 = 300 秒）
             expected_answer = signing.loads(captcha_token, max_age=300)
         except signing.BadSignature:
             expected_answer = None
 
         if (expected_answer is None or not user_captcha.isdigit() or int(user_captcha) != expected_answer):
             messages.error(request, "驗證碼錯誤或已過期！")
-            # 重新產生新的加密 Token
             a = random.randint(1, 9)
             b = random.randint(1, 9)
             captcha_token = signing.dumps(a + b)
             form = CustomUserCreationForm(request.POST)
             return render(request, "accounts/register.html", {
-                "form": form, 
-                "register_number_a": a, 
+                "form": form,
+                "register_number_a": a,
                 "register_number_b": b,
-                "captcha_token": captcha_token # 傳給模板
+                "captcha_token": captcha_token,
             })
 
-        # 2. 驗證成功，處理表單
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():
-            # ... (儲存使用者的邏輯不變) ...
-            user = form.save()
-            messages.success(request,'You are now registered and go log-in!')
+            form.save()
+            messages.success(request, "You are now registered and go log-in!")
             return redirect("accounts:login")
         else:
-            # 表單驗證失敗，也要重新產生 Token 和驗證碼
             a = random.randint(1, 9)
             b = random.randint(1, 9)
             captcha_token = signing.dumps(a + b)
             return render(request, "accounts/register.html", {
-                "form": form, 
-                "register_number_a": a, 
+                "form": form,
+                "register_number_a": a,
                 "register_number_b": b,
-                "captcha_token": captcha_token
+                "captcha_token": captcha_token,
             })
 
-    # GET 請求
     form = CustomUserCreationForm()
     a = random.randint(1, 9)
     b = random.randint(1, 9)
     captcha_token = signing.dumps(a + b)
-    
+
     return render(request, "accounts/register.html", {
-        "form": form, 
-        "register_number_a": a, 
+        "form": form,
+        "register_number_a": a,
         "register_number_b": b,
-        "captcha_token": captcha_token
+        "captcha_token": captcha_token,
     })
 
 
@@ -112,18 +104,17 @@ def logout_view(request):
         return redirect("courses:home")
     return redirect("accounts:dashboard")
 
+
 @login_required
 def dashboard_view(request):
     user = request.user
 
-    # 1. 只抓目前登入使用者的報名紀錄，並順便帶出課程與導師/機構資訊，避免 N+1 查詢
     enrollments = (
         Enrollment.objects.filter(student=user)
         .select_related("course", "course__organization", "course__tutor")
         .order_by("-enrolled_at")
     )
 
-    # 2. 只抓目前登入使用者的訂單，並預先抓出明細（含商品與課程）及付款紀錄
     orders = (
         Order.objects.filter(buyer=user)
         .prefetch_related(
@@ -136,11 +127,9 @@ def dashboard_view(request):
         .order_by("-created_at")
     )
 
-    # 3. 轉成 list 一次評估查詢，方便做摘要統計與空資料判斷
     enrollment_list = list(enrollments)
     order_list = list(orders)
 
-    # 4. 配送狀態安全整理：一對一 delivery 若不存在，安全回傳 None 而不拋例外
     order_cards = []
     for order in order_list:
         try:
@@ -175,6 +164,8 @@ def dashboard_view(request):
         },
     }
     return render(request, "accounts/dashboard.html", context)
+
+
 def _is_admin_user(user) -> bool:
     return bool(
         user
@@ -220,7 +211,7 @@ def admin_course_create_view(request):
     if not _is_admin_user(request.user):
         return HttpResponseForbidden("沒有管理員權限")
 
-    form = CourseForm(request.POST)
+    form = CourseForm(request.POST, request.FILES)
     if form.is_valid():
         course = form.save()
         messages.success(request, f"已新增課程：{course.title}")
@@ -238,7 +229,7 @@ def admin_product_create_view(request):
     if not _is_admin_user(request.user):
         return HttpResponseForbidden("沒有管理員權限")
 
-    form = ProductForm(request.POST)
+    form = ProductForm(request.POST, request.FILES)
     if form.is_valid():
         product = form.save()
         messages.success(request, f"已新增商品：{product.name}")
@@ -276,3 +267,51 @@ def toggle_product_active_view(request, product_id):
     status_text = "上架" if product.is_active else "下架"
     messages.success(request, f"商品「{product.name}」已{status_text}。")
     return redirect("accounts:admin_dashboard")
+
+
+@login_required
+def change_view(request):
+    if not _is_admin_user(request.user):
+        messages.error(request, "你沒有管理員權限，無法編輯資料。")
+        return redirect("accounts:dashboard")
+
+    item_type = (request.GET.get("type") or request.POST.get("type") or "").strip()
+    raw_id = (request.GET.get("id") or request.POST.get("id") or "").strip()
+
+    if item_type not in ("course", "product", "organization") or not raw_id.isdigit():
+        messages.warning(request, "請選擇有效的資料進行編輯。")
+        return redirect("accounts:admin_dashboard")
+
+    item_id = int(raw_id)
+
+    if item_type == "course":
+        obj = get_object_or_404(Course, pk=item_id)
+        form_cls = CourseForm
+        page_title = f"編輯課程：{obj.title}"
+    elif item_type == "product":
+        obj = get_object_or_404(Product, pk=item_id)
+        form_cls = ProductForm
+        page_title = f"編輯商品：{obj.name}"
+    else:
+        obj = get_object_or_404(Organization, pk=item_id)
+        form_cls = OrganizationForm
+        page_title = f"編輯機構：{obj.name}"
+
+    if request.method == "POST":
+        form = form_cls(request.POST, request.FILES, instance=obj)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f"已更新「{obj}」的資料。")
+            return redirect("accounts:admin_dashboard")
+        messages.error(request, "資料尚有欄位未通過驗證，請檢查後再儲存。")
+    else:
+        form = form_cls(instance=obj)
+
+    context = {
+        "form": form,
+        "item_type": item_type,
+        "item_id": obj.pk,
+        "page_title": page_title,
+        "target_obj": obj,
+    }
+    return render(request, "accounts/change.html", context)
