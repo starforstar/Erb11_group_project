@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div
+  class="register-bg d-flex align-items-center py-md-5"
+  id="registerBg"
+  data-bg="https://picsum.photos/600/400"
+>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow border-0 register-card">
+          <div class="card-body p-4 p-md-5">
+            <h1 class="h3 fw-bold text-center mb-2">註冊帳號</h1>
+            <p class="text-muted text-center small mb-4">請填寫資料</p>
+
+            {% include 'partials/_alert.html' %}
+
+            <form method="post" id="registerForm">
+              {% csrf_token %}
+              <!-- 顯示表單非欄位錯誤 -->
+            {{ form.non_field_errors }}
+  
+            <!-- 名字與姓氏 -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label">姓氏</label>
+                {{ form.last_name }}
+                {{ form.last_name.errors }}
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">名字</label>
+                {{ form.first_name }}
+                {{ form.first_name.errors }}
+              </div>
+            </div>
+
+              <div class="mb-3">
+                <label for="id_username" class="form-label">使用者名稱</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+              </div>
+
+              <div class="mb-3">
+                <label for="id_email" class="form-label">Email</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="id_password1" class="form-label">密碼</label>
+                  {{ form.password1 }}
+                  {{ form.password1.errors }}
+
+                </div>
+                <div class="col-md-6">
+                  <label for="id_password2" class="form-label">確認密碼</label>
+                  {{ form.password2 }}
+                  {{ form.password2.errors }}
+                </div>
+              </div>
+
+              <div class="p-3 bg-light rounded border mb-4">
+                <label for="id_captcha" class="form-label fw-semibold mb-1">
+                  人機識別
+                  <br/>
+                  {{ register_number_a }} + {{ register_number_b }} 的總和是 ?
+                </label>
+                <!-- 新增這行，把加密的 Token 傳給後端 -->
+                <input type="hidden" name="captcha_token" value="{{ captcha_token }}">
+                <input
+                  type="number"
+                  name="register_number_answer"
+                  class="form-control"
+                  placeholder="輸入總和"
+                  required
+                >
+              </div>
+
+              <button type="submit" id="submitBtn" class="btn btn-primary w-100 py-2 fw-semibold">
+                註冊
+              </button>
+            </form>
+
+            <hr class="my-4">
+
+            <p class="text-center text-muted mb-0 small">
+              已經有帳號嗎？
+              <a href="{% url 'accounts:login' %}" class="text-decoration-none fw-semibold">登入</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{% static 'js/register-bg.js' %}"></script>
+{% endblock %}

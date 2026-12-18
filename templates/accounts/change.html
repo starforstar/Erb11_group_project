@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="craft-warm-page">
+  <div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="mb-1">{{ page_title }}</h2>
+        <p class="text-muted mb-0">修改完成後按「儲存變更」即可更新資料</p>
+      </div>
+      <a href="{% url 'accounts:admin_dashboard' %}" class="btn btn-outline-secondary btn-sm mt-2 mt-md-0">
+        返回管理員儀表板
+      </a>
+    </div>
+
+    {% include 'partials/_alert.html' %}
+
+    <div class="card">
+      <div class="card-header font-weight-bold">
+        {% if item_type == "course" %}
+          課程資料編輯
+        {% elif item_type == "product" %}
+          商品資料編輯
+        {% elif item_type == "organization" %}
+          機構資料編輯
+        {% else %}
+          資料編輯
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <form method="post"
+              action="{% url 'accounts:change' %}?type={{ item_type }}&id={{ item_id }}"
+              class="js-admin-create-form"
+              enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="hidden" name="type" value="{{ item_type }}">
+          <input type="hidden" name="id" value="{{ item_id }}">
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {{ form.non_field_errors }}
+            </div>
+          {% endif %}
+
+          {% for field in form %}
+            {% if field.field.widget.input_type == "checkbox" %}
+              <div class="form-group form-check">
+                {{ field }}
+                <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {% if field.errors %}
+                  <div class="text-danger small mt-1">{{ field.errors }}</div>
+                {% endif %}
+              </div>
+            {% else %}
+              <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                  <small class="form-text text-muted">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                  <div class="text-danger small mt-1">{{ field.errors }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+
+          {% if item_type == "course" and target_obj.course_image %}
+            <div class="mb-3">
+              <div class="small text-muted mb-1">目前課程圖片</div>
+              <img src="{{ target_obj.course_image.url }}" alt="{{ target_obj.title }}" class="img-thumbnail" style="max-height: 160px;">
+            </div>
+          {% elif item_type == "product" and target_obj.product_image %}
+            <div class="mb-3">
+              <div class="small text-muted mb-1">目前商品圖片</div>
+              <img src="{{ target_obj.product_image.url }}" alt="{{ target_obj.name }}" class="img-thumbnail" style="max-height: 160px;">
+            </div>
+          {% elif item_type == "organization" and target_obj.organization_image %}
+            <div class="mb-3">
+              <div class="small text-muted mb-1">目前機構圖片</div>
+              <img src="{{ target_obj.organization_image.url }}" alt="{{ target_obj.name }}" class="img-thumbnail" style="max-height: 160px;">
+            </div>
+          {% endif %}
+
+          <div class="d-flex align-items-center mt-3">
+            <button type="submit" class="btn btn-primary mr-2">儲存變更</button>
+            <a href="{% url 'accounts:admin_dashboard' %}" class="btn btn-outline-secondary">取消</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{% static 'js/admin_dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="craft-warm-page">
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="mb-1">管理員儀表板</h2>
+      <p class="text-muted mb-0">管理課程、教材／周邊商品新增與上下架狀態</p>
+    </div>
+    <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline-secondary btn-sm mt-2 mt-md-0">
+      切換檢視一般會員中心
+    </a>
+  </div>
+
+  {% include 'partials/_alert.html' %}
+
+  <!-- 1. 總覽統計卡片 -->
+  <div class="row mb-4">
+    <div class="col-6 col-md-3 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">上架中課程</div>
+          <div class="h4 mb-0">{{ stats.active_courses_count }} / {{ stats.total_courses_count }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">上架中商品</div>
+          <div class="h4 mb-0">{{ stats.active_products_count }} / {{ stats.total_products_count }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">累計報名筆數</div>
+          <div class="h4 mb-0">{{ stats.enrollments_count }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">累計訂單筆數</div>
+          <div class="h4 mb-0">{{ stats.orders_count }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 新增課程與新增商品表單區 -->
+  <div class="row mb-4">
+    <!-- 新增課程 -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header font-weight-bold">新增課程</div>
+        <div class="card-body">
+          <form method="post" action="{% url 'accounts:admin_course_create' %}" enctype="multipart/form-data" class="js-admin-create-form">
+            {% csrf_token %}
+            {% if course_form.course_image %}
+            <div class="form-group">
+            <label for="{{ course_form.course_image.id_for_label }}">{{ course_form.course_image.label }}（選填）</label>
+            {{ course_form.course_image }}
+            </div>
+            {% endif %}
+            <div class="form-group">
+              <label for="{{ course_form.organization.id_for_label }}">{{ course_form.organization.label }}</label>
+              {{ course_form.organization }}
+            </div>
+            <div class="form-group">
+              <label for="{{ course_form.tutor.id_for_label }}">{{ course_form.tutor.label }}（選填）</label>
+              {{ course_form.tutor }}
+            </div>
+            <div class="form-group">
+              <label for="{{ course_form.title.id_for_label }}">{{ course_form.title.label }}</label>
+              {{ course_form.title }}
+            </div>
+            <div class="form-group">
+              <label for="{{ course_form.location.id_for_label }}">{{ course_form.location.label }}（選填）</label>
+              {{ course_form.location }}
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="{{ course_form.start_time.id_for_label }}">{{ course_form.start_time.label }}（選填）</label>
+                {{ course_form.start_time }}
+              </div>
+              <div class="form-group col-md-6">
+                <label for="{{ course_form.end_time.id_for_label }}">{{ course_form.end_time.label }}（選填）</label>
+                {{ course_form.end_time }}
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="{{ course_form.price.id_for_label }}">{{ course_form.price.label }}</label>
+                {{ course_form.price }}
+              </div>
+              <div class="form-group col-md-6">
+                <label for="{{ course_form.capacity.id_for_label }}">{{ course_form.capacity.label }}</label>
+                {{ course_form.capacity }}
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="{{ course_form.course_description.id_for_label }}">{{ course_form.course_description.label }}（選填）</label>
+              {{ course_form.course_description }}
+            </div>
+            <div class="form-group form-check">
+              {{ course_form.is_active }}
+              <label class="form-check-label" for="{{ course_form.is_active.id_for_label }}">
+                {{ course_form.is_active.label }}
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">建立課程</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新增商品 -->
+    <div class="col-lg-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header font-weight-bold">新增商品（教材／周邊）</div>
+        <div class="card-body">
+          <form method="post" action="{% url 'accounts:admin_product_create' %}" enctype="multipart/form-data" class="js-admin-create-form">
+            {% csrf_token %}
+            {% if product_form.product_image %}
+          <div class="form-group">
+          <label for="{{ product_form.product_image.id_for_label }}">{{ product_form.product_image.label }}（選填）</label>
+          {{ product_form.product_image }}
+          </div>
+          {% endif %}
+            <div class="form-group">
+              <label for="{{ product_form.name.id_for_label }}">{{ product_form.name.label }}</label>
+              {{ product_form.name }}
+            </div>
+            <div class="form-group">
+              <label for="{{ product_form.product_type.id_for_label }}">{{ product_form.product_type.label }}</label>
+              {{ product_form.product_type }}
+              <small id="js-delivery-hint" class="form-text text-muted"></small>
+            </div>
+            {% if product_form.course %}
+              <div class="form-group">
+                <label for="{{ product_form.course.id_for_label }}">{{ product_form.course.label }}（選填）</label>
+                {{ product_form.course }}
+              </div>
+            {% endif %}
+            {% if product_form.courier %}
+              <div class="form-group">
+                <label for="{{ product_form.courier.id_for_label }}">{{ product_form.courier.label }}（選填）</label>
+                {{ product_form.courier }}
+              </div>
+            {% endif %}
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="{{ product_form.price.id_for_label }}">{{ product_form.price.label }}</label>
+                {{ product_form.price }}
+              </div>
+              <div class="form-group col-md-6">
+                <label for="{{ product_form.stock.id_for_label }}">{{ product_form.stock.label }}</label>
+                {{ product_form.stock }}
+              </div>
+            </div>
+            <div class="form-group form-check">
+              {{ product_form.is_active }}
+              <label class="form-check-label" for="{{ product_form.is_active.id_for_label }}">
+                {{ product_form.is_active.label }}
+              </label>
+            </div>
+            <button type="submit" class="btn btn-success">建立商品</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 課程列表與上下架操作 -->
+  <div class="card mb-4">
+    <div class="card-header font-weight-bold">課程管理列表</div>
+    <div class="card-body p-0">
+      {% if courses %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="thead-light">
+              <tr>
+                <th>課程名稱</th>
+                <th>機構 / 導師</th>
+                <th>日期 / 地點</th>
+                <th>價格</th>
+                <th>名額</th>
+                <th>狀態</th>
+                <th class="text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for course in courses %}
+                <tr>
+                  <td>{{ course.title }}</td>
+                  <td>
+                    {{ course.organization.name }}
+                    {% if course.tutor %}／{{ course.tutor.name }}{% endif %}
+                  </td>
+                  <td>
+                    {% if course.start_time or course.end_time %}
+                      {{ course.start_time|default:"—" }} ～ {{ course.end_time|default:"—" }}
+                    {% else %}
+                      日期待定
+                    {% endif %}
+                    {% if course.location %}<br><small class="text-muted">{{ course.location }}</small>{% endif %}
+                  </td>
+                  <td>＄{{ course.price }}</td>
+                  <td>{{ course.capacity }}</td>
+                  <td>
+                    {% if course.is_active %}
+                      <span class="badge badge-success">上架中</span>
+                    {% else %}
+                      <span class="badge badge-secondary">已下架</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-right">
+                    <a href="{% url 'accounts:change' %}?type=course&id={{ course.id }}"
+                       class="btn btn-sm btn-outline-dark mr-1">
+                      編輯
+                    </a>
+                    <form method="post"
+                          action="{% url 'accounts:toggle_course_active' course.id %}"
+                          class="d-inline js-toggle-active-form"
+                          data-action-type="{% if course.is_active %}dismiss{% else %}restore{% endif %}"
+                          data-item-title="{{ course.title }}">
+                      {% csrf_token %}
+                      {% if course.is_active %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">下架</button>
+                      {% else %}
+                        <button type="submit" class="btn btn-sm btn-outline-primary">重新上架</button>
+                      {% endif %}
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="p-3 mb-0 text-muted">目前尚無課程資料，請先在上方新增第一筆課程。</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- 4. 商品列表與上下架操作 -->
+  <div class="card">
+    <div class="card-header font-weight-bold">商品管理列表</div>
+    <div class="card-body p-0">
+      {% if products %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="thead-light">
+              <tr>
+                <th>商品名稱</th>
+                <th>類型</th>
+                <th>關聯課程</th>
+                <th>配送方式</th>
+                <th>單價</th>
+                <th>庫存</th>
+                <th>狀態</th>
+                <th class="text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+                <tr>
+                  <td>{{ product.name }}</td>
+                  <td>{{ product.get_product_type_display }}</td>
+                  <td>{{ product.course.title|default:"—" }}</td>
+                  <td>
+                    {% if product.courier %}
+                      {{ product.get_courier_display }}
+                    {% elif product.requires_delivery %}
+                      需配送（未指定物流）
+                    {% else %}
+                      免配送
+                    {% endif %}
+                  </td>
+                  <td>＄{{ product.price }}</td>
+                  <td>{{ product.stock }}</td>
+                  <td>
+                    {% if product.is_active %}
+                      <span class="badge badge-success">上架中</span>
+                    {% else %}
+                      <span class="badge badge-secondary">已下架</span>
+                    {% endif %}
+                  </td>
+                  <td class="text-right">
+                    <a href="{% url 'accounts:change' %}?type=product&id={{ product.id }}"
+                       class="btn btn-sm btn-outline-dark mr-1">
+                      編輯
+                    </a>
+                    <form method="post"
+                          action="{% url 'accounts:toggle_product_active' product.id %}"
+                          class="d-inline js-toggle-active-form"
+                          data-action-type="{% if product.is_active %}dismiss{% else %}restore{% endif %}"
+                          data-item-title="{{ product.name }}">
+                      {% csrf_token %}
+                      {% if product.is_active %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">下架</button>
+                      {% else %}
+                        <button type="submit" class="btn btn-sm btn-outline-primary">重新上架</button>
+                      {% endif %}
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="p-3 mb-0 text-muted">目前尚無商品資料，請先在上方新增第一筆商品。</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</div>
+  <script src="{% static 'js/admin_dashboard.js' %}"></script>
+{% endblock %}
