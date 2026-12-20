@@ -56,16 +56,35 @@ class Course(models.Model):
     )
     is_active = models.BooleanField(default=True, verbose_name="是否開放報名")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="建立時間")
-
+    schedule = models.CharField(max_length=100, blank=True, verbose_name="上課日")
     location = models.CharField(max_length=200, blank=True, verbose_name="上課地點")
     course_description = models.TextField(blank=True, verbose_name="課程說明")
     start_time = models.DateField(null=True, blank=True, verbose_name="開課日期")   
     end_time = models.DateField(null=True, blank=True, verbose_name="結束日期")
     course_image = models.ImageField(upload_to="courses/", blank=True, null=True, verbose_name="圖片")
+    signup_info = models.CharField(max_length=255, blank=True, verbose_name="報名方式")
+    class_time = models.CharField(max_length=100, blank=True, verbose_name="上課時間")
+
 
     def __str__(self):
         return self.title
 
+class News(models.Model):
+    title = models.CharField("標題", max_length=200)
+    date_label = models.CharField("日期顯示", max_length=50, blank=True, default="即將舉辦")
+    summary = models.TextField("摘要")
+    image = models.CharField("圖片路徑", max_length=255, blank=True)
+    link = models.CharField("連結", max_length=255, blank=True, default="/courses/")
+    is_published = models.BooleanField("上架", default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "最新消息"
+        verbose_name_plural = "最新消息"
+
+    def __str__(self):
+        return self.title
 
 class Enrollment(models.Model):
     class Status(models.TextChoices):

@@ -3,8 +3,10 @@ from . import views
 
 app_name = "courses"
 
-
 urlpatterns = [
     path("", views.home, name="home"),
     path("courses/", views.course_list, name="course_list"),
-    path("organizations/", views.organization, name="organization")]
+    path("courses/<int:pk>/", views.course_detail, name="course_detail"),
+    path("organizations/", views.organization, name="organization"),
+    path("news/", views.news_list, name="news_list"),
+]

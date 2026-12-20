@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ course.title }}｜手作社 CraftLink{% endblock %}
+{% block content %}
+<div style="background:#f3ebe3; width:100%; min-height:70vh; padding:1.5rem 0 3rem;">
+    <div class="container">
+        <p class="mb-3">
+            <!--<a href="{% url 'courses:home' %}">首頁</a> /
+            <a href="{% url 'courses:course_list' %}">課程列表</a> /-->
+            {{ course.title }}
+        </p>
+
+        <div class="row">
+                        <div class="col-md-6 mb-3">
+                {% if course.course_image %}
+                <img src="{{ course.course_image.url }}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:cover;">
+                {% elif "可站立的小狐狸摺紙 Origami Cute Fox" in course.title %}
+                <img src="{% static 'img/Origami_Cute_Fox.webp' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:cover;">
+                {% elif "專屬香水調配體驗工作坊" in course.title %}
+                <img src="{% static 'img/IMG_9099.JPG' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:cover;">
+                {% elif "羊毛氈" in course.title %}
+                <img src="{% static 'img/H441-650.jpeg' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:cover;">
+                {% elif "天然手工皂" in course.title %}
+                <img src="{% static 'img/IMG_9101.JPG' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:cover;">
+                {% elif "大稻埕老宅皮革手作" in course.title or "皮" in course.title %}
+                <img src="{% static 'img/image.avif' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:cover;">
+                {% elif "俄羅斯刺繡" in course.title %}
+                <img src="{% static 'img/74030587.jpg.webp' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:cover;">
+                {% endif %}
+            </div>
+            <div class="col-md-6">
+                <h1>{{ course.title }}</h1>
+                <p>{{ course.course_description }}</p>
+                <ul>
+                    <li>地點：{{ course.location|default:"—" }}</li>
+                    <li>費用：HK${{ course.price }}</li>
+                    <li>報名：{{ course.signup_info|default:"—" }}</li>
+                    <li>開課日期：{{ course.start_time|default:"—" }}</li>
+                    <li>結束日期：{{ course.end_time|default:"—" }}</li>
+                    <li>上課日：{{ course.schedule|default:"—" }}</li>
+                    <li>上課時間：{{ course.class_time|default:"—" }}</li>
+                    <li>名額上限：{{ course.capacity|default:"—" }}</li>
+                </ul>
+                <a class="btn btn-primary" href="{% url 'courses:course_list' %}">返回列表</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

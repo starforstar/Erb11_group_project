@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Organization, Tutor, Course, Enrollment
+from .models import Organization, Tutor, Course, Enrollment, News
 
 
 @admin.register(Organization)
@@ -25,3 +25,9 @@ class CourseAdmin(admin.ModelAdmin):
 class EnrollmentAdmin(admin.ModelAdmin):
     list_display = ("id", "student", "course", "status", "enrolled_at")
     list_filter = ("status",)
+
+@admin.register(News)
+class NewsAdmin(admin.ModelAdmin):
+    list_display = ("title", "date_label", "is_published", "created_at")
+    list_filter = ("is_published",)
+    search_fields = ("title", "summary")

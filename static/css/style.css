@@ -1,0 +1,13 @@
+body {
+  background-color: #f3ebe3 !important;
+  min-height: 100vh;
+}
+
+main {
+  background-color: #f3ebe3;
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  margin-top: auto;
+}
