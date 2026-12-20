@@ -48,7 +48,7 @@
                     <li>上課時間：{{ course.class_time|default:"—" }}</li>
                     <li>名額上限：{{ course.capacity|default:"—" }}</li>
                 </ul>
-                <a class="btn btn-primary" href="{% url 'courses:course_list' %}">返回列表</a>
+                <a class="btn btn-primary" href="{% url 'courses:course_list' %}#course-{{ course.pk }}">返回</a>
             </div>
         </div>
     </div>
