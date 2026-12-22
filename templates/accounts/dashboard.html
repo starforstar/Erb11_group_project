@@ -7,16 +7,6 @@
         <h2 class="mb-1">我的會員中心</h2>
         <p class="text-muted mb-0">查看你的課程報名紀錄與教材／周邊商品訂單狀態</p>
       </div>
-      <div class="mt-2 mt-md-0">
-        <a href="{% url 'courses:home' %}" class="btn btn-outline-secondary btn-sm mr-2">
-          前往課程與商品首頁
-        </a>
-        {% if request.user.is_staff or request.user.is_superuser %}
-          <a href="{% url 'accounts:admin_dashboard' %}" class="btn btn-primary btn-sm">
-            前往管理員儀表板
-          </a>
-        {% endif %}
-      </div>
     </div>
 
     {% include 'partials/_alert.html' %}
