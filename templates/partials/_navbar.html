@@ -60,8 +60,12 @@
           </div>
         </li>
         {% url 'courses:organization' as organization_url %}
-         <li class="nav-item {% if request.path == organization_url %}active{% endif %}">
+          <li class="nav-item {% if request.path == organization_url %}active{% endif %}">
           <a class="nav-link font-weight-bold" href="{{ organization_url }}">參加組織</a>
+        </li>
+        {% url 'news:news_list' as news_url %}
+        <li class="nav-item {% if request.path == news_url %}active{% endif %}">
+          <a class="nav-link font-weight-bold" href="{{ news_url }}">最新消息</a>
         </li>
       </ul>
 

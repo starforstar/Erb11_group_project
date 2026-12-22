@@ -1,4 +1,28 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>organization</h1>
+<section class="hero">
+  {% include 'partials/_alert.html' %}
+</section>
+<section class="craft-warm-page">
+  <h2>組織</h2>
+  {% if organizations %}
+    <div class="card-list">
+      {% for org in organizations %}
+        <article class="card">
+         <h3>{{ org.name }}</h3>
+          {% if org.organization_image %}
+            <div class="mb-3">
+              <img src="{{ org.organization_image.url }}" alt="{{ org.name }}" class="img-thumbnail" style="max-height: 160px;">
+            </div>
+          {% endif %}
+          <p>{{ org.description }}</p>
+          <p>聯絡電話: {{ org.contact }} </p>
+          <p>地址: {{ org.address }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>None</p>
+  {% endif %}
+</section>
 {% endblock %}

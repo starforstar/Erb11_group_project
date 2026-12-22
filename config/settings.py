@@ -47,6 +47,7 @@ APPS = [
         "courses.apps.CoursesConfig",
         "accounts.apps.AccountsConfig",
         "product.apps.ProductConfig",
+        "new.apps.NewConfig",
         ]
 
 

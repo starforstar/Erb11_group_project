@@ -1,28 +1,108 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}首頁｜手作社 CraftLink{% endblock %}
+
 {% block content %}
-<section class="hero">
-    <h1>手作社 CraftLink</h1>
-    <p>手作達人與慈善機構合作開班，社區人士報名學習；義賣習作與手作，支援可持續興趣同弱勢社群收入。</p>
-    <br />
-          {% include 'partials/_alert.html' %}
-    <p>
-        <a class="btn" href="{% url 'courses:course_list' %}">瀏覽興趣班</a>
-    </p>
-</section>
-<section>
-    <h2>最新興趣班</h2> 
-    {% if courses %} 
-        <div class="card-list"> 
-            {% for course in courses %} 
-                <article class="card"> 
-                    <h3>{{ course.title }}</h3> 
-                    <p>{{ course.start_at }} · {{ course.location }}</p> 
-                    <p>名額 {{ course.capacity }} · 費用 HK${{ course.fee }}</p> 
-                </article> 
-            {% endfor %} 
-        </div> 
-    {% else %} 
-        <p>暫時未有課程。請先去 <a href="/admin/">後台</a> 新增機構、達人同課程。</p> 
-    {% endif %} 
+<section style="background:#f3ebe3; overflow:hidden;">
+  <div class="container-fluid px-0">
+    <div class="row no-gutters" style="height:calc(100vh - 56px); max-height:calc(100vh - 56px);">
+
+      <div class="col-lg-5 d-flex align-items-center" style="background:#f3ebe3;">
+        <div style="padding:2rem 2.5rem; max-width:32rem;">
+          <p style="letter-spacing:0.12em; font-size:0.8rem; color:#6b5e4e; margin-bottom:0.75rem;">手作 · 社區 · 慈善</p>
+          <h1 style="font-size:clamp(2.2rem,4.5vw,3.2rem); font-weight:700; line-height:1.1; color:#1f1a14; margin-bottom:1rem;">
+            CraftLink<br><span style="color:#007bff;">手作社</span>
+          </h1>
+          <p style="color:#5c5348; font-size:1.05rem; margin-bottom:1.5rem;">
+            連接手作達人、慈善機構同社區朋友。報名興趣班，用雙手創造，亦支持弱勢社群。
+          </p>
+          <a class="btn btn-primary btn-lg" href="{% url 'courses:course_list' %}">瀏覽興趣班</a>
+        </div>
+      </div>
+
+      <div class="col-lg-7" style="height:100%; overflow:hidden;">
+        <img
+          src="{% static 'img/photo-1609446154807-d56805f0e007.avif' %}"
+          alt="兒童穿珠手作活動"
+          style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;"
+        >
+      </div>
+
+    </div>
+  </div>
 </section>
 {% endblock %}
+
+/* ===== home split：一版過 ===== */
+.home-split {
+  background: #f3ebe3;
+  flex: 1 0 auto;
+  overflow: hidden;
+}
+
+.home-split-row {
+  height: calc(100vh - 56px); /* navbar 高度 */
+  max-height: calc(100vh - 56px);
+  margin: 0;
+}
+
+.home-split-copy {
+  background: #f3ebe3;
+}
+
+.home-split-inner {
+  padding: 2rem 2.5rem;
+  max-width: 32rem;
+}
+
+.home-kicker {
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  color: #6b5e4e;
+  margin-bottom: 0.75rem;
+}
+
+.home-brand {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1f1a14;
+  margin-bottom: 1rem;
+}
+
+.home-brand span {
+  color: #007bff;
+}
+
+.home-lead {
+  color: #5c5348;
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-split-media {
+  height: 100%;
+  overflow: hidden;
+}
+
+.home-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 裁切而唔拉長 */
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 991.98px) {
+  .home-split-row {
+    height: auto;
+    max-height: none;
+  }
+  .home-split-media {
+    height: 45vh;
+  }
+  .home-hero-img {
+    height: 45vh;
+  }
+}
