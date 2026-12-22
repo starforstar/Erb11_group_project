@@ -47,7 +47,9 @@ class Order(models.Model):
     status = models.CharField(
         max_length=20,
         choices=Status.choices,
-        default=Status.PENDING,
+        default=Status.PEN,
+        '01'
+        DING,
         verbose_name="訂單狀態",
     )
     total_amount = models.DecimalField(
