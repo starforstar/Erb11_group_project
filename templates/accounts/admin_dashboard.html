@@ -8,6 +8,9 @@
       <h2 class="mb-1">管理員儀表板</h2>
       <p class="text-muted mb-0">管理課程、教材／周邊商品新增與上下架狀態</p>
     </div>
+    <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline-secondary btn-sm mt-2 mt-md-0">
+      切換檢視一般會員中心
+    </a>
   </div>
 
   {% include 'partials/_alert.html' %}
@@ -172,6 +175,50 @@
     </div>
   </div>
 
+  <div class="card mb-4">
+    <div class="card-header font-weight-bold">預約管理</div>
+    <div class="card-body p-0">
+      {% if enrollments %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead class="thead-light">
+              <tr>
+                <th>用戶</th>
+                <th>課程</th>
+                <th>狀態</th>
+                <th>預約時間</th>
+                <th class="text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in enrollments %}
+                <tr>
+                  <td>{{ item.student.username }}</td>
+                  <td>{{ item.course.title }}</td>
+                  <td>{{ item.get_status_display }}</td>
+                  <td>{{ item.enrolled_at|date:"Y-m-d H:i" }}</td>
+                  <td class="text-right">
+                    <form method="post" action="{% url 'accounts:admin_enrollment_status' item.id %}" class="d-inline">
+                      {% csrf_token %}
+                      <input type="hidden" name="status" value="confirmed">
+                      <button type="submit" class="btn btn-sm btn-outline-success">確認</button>
+                    </form>
+                    <form method="post" action="{% url 'accounts:admin_enrollment_status' item.id %}" class="d-inline">
+                      {% csrf_token %}
+                      <input type="hidden" name="status" value="cancelled">
+                      <button type="submit" class="btn btn-sm btn-outline-danger">取消</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="p-3 mb-0 text-muted">暫時未有預約。</p>
+      {% endif %}
+    </div>
+  </div>
   <!-- 3. 課程列表與上下架操作 -->
   <div class="card mb-4">
     <div class="card-header font-weight-bold">課程管理列表</div>

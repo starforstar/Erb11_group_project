@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}最新消息｜手作社 CraftLink{% endblock %}
+{% block content %}
+<div style="background:#f3ebe3; width:100%; min-height:70vh;">
+<div class="container my-5" style="max-width:720px;">
+    <h1 class="mb-2">最新消息／活動</h1>
+    <p class="mb-4 text-muted">開班、義賣與社區活動資訊。</p>
+
+    {% for item in news_items %}
+    <article class="mb-4 pb-3" style="border-bottom:1px solid #e5e5e5;">
+        <div class="text-muted small mb-1">{{ item.date_label }}</div>
+        <h2 class="h5 mb-2">{{ item.title }}</h2>
+        {% if item.image %}
+        <img src="{% static item.image %}" alt="{{ item.title }}"
+                style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+                class="mb-3">
+        {% endif %}
+        <p class="mb-2">{{ item.summary }}</p>
+        {% if item.link and item.link != "#" %}
+            <!--<a href="{{ item.link }}">了解更多</a>-->
+        {% endif %}
+    </article>
+    {% empty %}
+    <p>暫時未有消息。</p>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}

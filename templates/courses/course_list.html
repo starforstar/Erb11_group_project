@@ -1,19 +1,116 @@
 {% extends "base.html" %}
+{% load static %}
+{% block title %}興趣班｜手作社 CraftLink{% endblock %}
 {% block content %}
-<h1>興趣班列表</h1>
-<p>達人與慈善機構合作開辦的社區手作班。</p>
-{% if courses %}
-    <div class="card-list"> 
-        {% for course in courses %} 
-            <article class="card"> 
-                <h2>{{ course.title }}</h2> 
-                <p>{{ course.description|truncatechars:100 }}</p> 
-                <p>{{ course.artisan }} · {{ course.organization }}</p> 
-                <p>{{ course.start_at }}｜{{ course.status }}｜HK${{ course.fee }}</p> 
-            </article> 
-        {% endfor %} 
-    </div> 
-{% else %}
-    <p>未有課程資料。</p> 
-{% endif %}
+<p style="text-align:left;">
+    <!--<a href="{% url 'courses:home' %}">首頁</a> / 課程列表-->
+</p>
+
+<h1 id="course-{{ labubu.pk }}" class="text-center mb-3">Labubu吊帶褲教室</h1>
+<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
+    <img
+        src="{% static 'img/labubu.jpg' %}"
+        alt="Labubu吊帶褲教室"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
+    {% if labubu %}
+    <a href="{% url 'courses:course_detail' labubu.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
+    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
+    View Details
+    </a>
+    {% endif %}
+    </div>
+</div>
+
+    <h1 id="course-{{ origami.pk }}" class="text-center mb-3">摺紙與立體紙雕</h1>
+<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
+    <img
+        src="{% static 'img/Origami_Cute_Fox.webp' %}"
+        alt="摺紙與立體紙雕"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
+    {% if origami %}
+    <a href="{% url 'courses:course_detail' origami.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
+    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
+    View Details
+    </a>
+    {% endif %}
+    </div>
+</div>
+
+<h1 id="course-{{ perfume.pk }}" class="text-center mb-3">調配專屬香水</h1>
+<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
+    <img
+        src="{% static 'img/IMG_9099.JPG' %}"
+        alt="調配專屬香水"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
+    {% if perfume %}
+    <a href="{% url 'courses:course_detail' perfume.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
+    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
+    View Details
+    </a>
+    {% endif %}
+    </div>
+</div>
+
+<h1 id="course-{{ felt.pk }}" class="text-center mb-3">羊毛氈</h1>
+<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
+    <img
+        src="{% static 'img/H441-650.jpeg' %}"
+        alt="羊毛氈"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
+    {% if felt %}
+    <a href="{% url 'courses:course_detail' felt.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
+    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
+    View Details
+    </a>
+    {% endif %}
+    </div>
+</div>
+
+<h1 id="course-{{ soap.pk }}" class="text-center mb-3">天然手工皂</h1>
+<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
+    <img
+        src="{% static 'img/IMG_9101.JPG' %}"
+        alt="天然手工皂"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;">
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
+    {% if soap %}
+    <a href="{% url 'courses:course_detail' soap.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
+    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
+    View Details
+    </a>
+    {% endif %}
+    </div>
+</div>
+
+<h1 id="course-{{ leather.pk }}" class="text-center mb-3">塔可手工皮</h1>
+<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
+    <img
+        src="{% static 'img/image.avif' %}"
+        alt="塔可手工皮"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
+    {% if leather %}
+    <a href="{% url 'courses:course_detail' leather.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
+    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
+    View Details
+    </a>
+    {% endif %}
+    </div>
+</div>
+
 {% endblock %}
