@@ -54,7 +54,13 @@
                       {% endif %}
                     </td>
                     <td>
-                      <span class="badge badge-info">{{ item.get_status_display }}</span>
+                    {% if item.status == "cancelled" %}
+                    <span class="badge badge-danger">{{ item.get_status_display }}</span>
+                    {% elif item.status == "confirmed" %}
+                    <span class="badge badge-success">{{ item.get_status_display }}</span>
+                    {% else %}
+                    <span class="badge badge-info">{{ item.get_status_display }}</span>
+                    {% endif %}
                     </td>
                     <td>{{ item.enrolled_at|date:"Y-m-d H:i" }}</td>
                   </tr>

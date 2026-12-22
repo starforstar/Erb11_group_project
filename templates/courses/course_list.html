@@ -5,6 +5,25 @@
 <p style="text-align:left;">
     <!--<a href="{% url 'courses:home' %}">首頁</a> / 課程列表-->
 </p>
+
+<h1 id="course-{{ labubu.pk }}" class="text-center mb-3">Labubu吊帶褲教室</h1>
+<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
+    <img
+        src="{% static 'img/labubu.jpg' %}"
+        alt="Labubu吊帶褲教室"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
+    {% if labubu %}
+    <a href="{% url 'courses:course_detail' labubu.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
+    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
+    View Details
+    </a>
+    {% endif %}
+    </div>
+</div>
+
     <h1 id="course-{{ origami.pk }}" class="text-center mb-3">摺紙與立體紙雕</h1>
 <div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
     <img
@@ -94,21 +113,4 @@
     </div>
 </div>
 
-<h1 id="course-{{ embroidery.pk }}" class="text-center mb-3">俄羅斯刺繡</h1>
-<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
-    <img
-        src="{% static 'img/74030587.jpg.webp' %}"
-        alt="俄羅斯刺繡"
-        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
-    >
-    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
-    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
-    {% if embroidery %}
-    <a href="{% url 'courses:course_detail' embroidery.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
-    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
-    View Details
-    </a>
-    {% endif %}
-    </div>
-</div>
 {% endblock %}

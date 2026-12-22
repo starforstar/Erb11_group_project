@@ -10,6 +10,7 @@ from courses.models import Enrollment, Course, Organization
 from product.models import Order, OrderItem, Product
 from django.http import HttpResponseForbidden
 from django.views.decorators.http import require_POST
+from django.db.models import Case, When, IntegerField
 
 User = get_user_model()
 
@@ -112,7 +113,16 @@ def dashboard_view(request):
     enrollments = (
         Enrollment.objects.filter(student=user)
         .select_related("course", "course__organization", "course__tutor")
-        .order_by("-enrolled_at")
+        .annotate(
+            status_order=Case(
+                When(status=Enrollment.Status.CONFIRMED, then=0),
+                When(status=Enrollment.Status.PENDING, then=1),
+                When(status=Enrollment.Status.CANCELLED, then=2),
+                default=3,
+                output_field=IntegerField(),
+            )
+        )
+        .order_by("status_order", "-enrolled_at")
     )
 
     orders = (
@@ -187,6 +197,10 @@ def admin_dashboard_view(request):
 
     course_form = CourseForm(initial={"is_active": True})
     product_form = ProductForm(initial={"is_active": True})
+
+    enrollments = list(
+        Enrollment.objects.select_related("student", "course").order_by("-enrolled_at")
+    )
 
     context = {
         "courses": courses,
@@ -315,3 +329,23 @@ def change_view(request):
         "target_obj": obj,
     }
     return render(request, "accounts/change.html", context)
+
+@login_required
+@require_POST
+def admin_enrollment_status_view(request, enrollment_id):
+    if not _is_admin_user(request.user):
+        return HttpResponseForbidden("沒有管理員權限")
+
+    enrollment = get_object_or_404(Enrollment, pk=enrollment_id)
+    status = request.POST.get("status")
+    if status in (
+        Enrollment.Status.PENDING,
+        Enrollment.Status.CONFIRMED,
+        Enrollment.Status.CANCELLED,
+    ):
+        enrollment.status = status
+        enrollment.save(update_fields=["status"])
+        messages.success(request, "已更新預約狀態。")
+    else:
+        messages.error(request, "無效的預約狀態。")
+    return redirect("accounts:admin_dashboard")

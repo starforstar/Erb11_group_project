@@ -15,7 +15,7 @@
                 {% if course.course_image %}
                 <img src="{{ course.course_image.url }}" alt="{{ course.title }}"
                     style="width:100%;max-height:420px;object-fit:cover;">
-                {% elif "可站立的小狐狸摺紙 Origami Cute Fox" in course.title %}
+                {% elif "可站立的摺紙 Cute Origami" in course.title %}
                 <img src="{% static 'img/Origami_Cute_Fox.webp' %}" alt="{{ course.title }}"
                     style="width:100%;max-height:420px;object-fit:cover;">
                 {% elif "專屬香水調配體驗工作坊" in course.title %}
@@ -30,9 +30,9 @@
                 {% elif "大稻埕老宅皮革手作" in course.title or "皮" in course.title %}
                 <img src="{% static 'img/image.avif' %}" alt="{{ course.title }}"
                     style="width:100%;max-height:420px;object-fit:cover;">
-                {% elif "俄羅斯刺繡" in course.title %}
-                <img src="{% static 'img/74030587.jpg.webp' %}" alt="{{ course.title }}"
-                    style="width:100%;max-height:420px;object-fit:cover;">
+                {% elif "Labubu吊帶褲教室" in course.title %}
+                <img src="{% static 'img/labubu-detail.jpg' %}" alt="{{ course.title }}"
+                    style="width:100%;height:auto;object-fit:contain;display:block;">
                 {% endif %}
             </div>
             <div class="col-md-6">
@@ -48,7 +48,37 @@
                     <li>上課時間：{{ course.class_time|default:"—" }}</li>
                     <li>名額上限：{{ course.capacity|default:"—" }}</li>
                 </ul>
+                {% if user.is_authenticated %}
+                {% if enrollment and enrollment.status != "cancelled" %}
+                <form method="post" action="{% url 'courses:course_cancel' course.pk %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">取消預約</button>
+                </form>
+                {% else %}
+                <form method="post" action="{% url 'courses:course_enroll' course.pk %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">預約</button>
+                </form>
+                {% endif %}
+                {% else %}
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#loginRequiredModal">預約</button>
+                {% endif %}
                 <a class="btn btn-primary" href="{% url 'courses:course_list' %}#course-{{ course.pk }}">返回</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="loginRequiredModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">請先登入</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                請先登入方可預約。
             </div>
         </div>
     </div>

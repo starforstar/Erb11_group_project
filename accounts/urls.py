@@ -30,4 +30,9 @@ urlpatterns = [
         views.toggle_product_active_view,
         name="toggle_product_active",
     ),
+    path(
+    "dashboard/admin/enrollments/<int:enrollment_id>/status/",
+    views.admin_enrollment_status_view,
+    name="admin_enrollment_status",
+),
 ]
