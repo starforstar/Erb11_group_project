@@ -30,4 +30,15 @@ urlpatterns = [
         views.toggle_product_active_view,
         name="toggle_product_active",
     ),
+    path('privacy/', views.privacy, name='privacy'),
+    path('terms/', views.terms, name='terms'),
+    path('contact/', views.contact, name='contact'),
+    path('about/', views.about, name='about'),
+    path("enrollment/<int:enrollment_id>/cancel/", views.cancel_enrollment_view, name="cancel_enrollment"),
+    path("forgot-password/", views.forgot_password, name="forgot_password"),
+    path(
+    "dashboard/admin/enrollment/<int:enrollment_id>/status/",
+    views.admin_enrollment_status_view,
+    name="admin_enrollment_status",
+),
 ]

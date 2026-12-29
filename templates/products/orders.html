@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Daily Orders — CraftLink Studio Boutique{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/craftlink_orders.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="cl-orders">
+  <div class="cl-inner">
+    <section class="cl-subhdr">
+      <div>
+        <h1>CraftLink Studio Boutique</h1>
+        <p>Daily order summary</p>
+      </div>
+      <a class="back" href="{% url 'products:craftlink' %}">← Back to catalogue</a>
+    </section>
+
+    <section class="kpis" id="kpis" hidden>
+      <div class="kpi k-orders"><div class="k-ico">📦</div><div class="k-label">Total Orders</div><div class="k-val" id="kOrders">0</div><div class="k-sub" id="kOrdersSub">—</div></div>
+      <div class="kpi k-revenue"><div class="k-ico">💰</div><div class="k-label">Total Revenue</div><div class="k-val" id="kRevenue">HK$0</div><div class="k-sub">All time</div></div>
+      <div class="kpi k-discount"><div class="k-ico">🏷</div><div class="k-label">Total Discount</div><div class="k-val" id="kDiscount">HK$0</div><div class="k-sub" id="kDiscountSub">—</div></div>
+      <div class="kpi k-units"><div class="k-ico">🛍</div><div class="k-label">Units Sold</div><div class="k-val" id="kUnits">0</div><div class="k-sub" id="kUnitsSub">—</div></div>
+      <div class="kpi k-avg"><div class="k-ico">📈</div><div class="k-label">Avg Order</div><div class="k-val" id="kAvg">HK$0</div><div class="k-sub">Per order</div></div>
+      <div class="kpi k-days"><div class="k-ico">📅</div><div class="k-label">Days Active</div><div class="k-val" id="kDays">0</div><div class="k-sub">With orders</div></div>
+    </section>
+
+    <section class="charts" id="charts">
+      <h2 class="section-title">📊 Analytics · 10 charts</h2>
+      <div class="chart-grid">
+        <div class="chart-card"><div class="chart-title">Daily Orders <small>bar · last 30 days</small></div><div class="chart-box"><canvas id="c1"></canvas><div class="chart-fallback">Chart.js unavailable — check your internet connection</div></div></div>
+        <div class="chart-card"><div class="chart-title">Daily Revenue <small>line · last 30 days</small></div><div class="chart-box"><canvas id="c2"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+        <div class="chart-card"><div class="chart-title">Daily Units Sold <small>bar · last 30 days</small></div><div class="chart-box"><canvas id="c3"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+        <div class="chart-card"><div class="chart-title">Avg Order Value <small>line · per day</small></div><div class="chart-box"><canvas id="c4"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+        <div class="chart-card"><div class="chart-title">Top 10 SKUs · Units <small>horizontal bar</small></div><div class="chart-box"><canvas id="c5"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+        <div class="chart-card"><div class="chart-title">Top 10 SKUs · Revenue <small>horizontal bar</small></div><div class="chart-box"><canvas id="c6"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+        <div class="chart-card"><div class="chart-title">Revenue by Category <small>donut</small></div><div class="chart-box"><canvas id="c7"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+        <div class="chart-card"><div class="chart-title">Units by Category <small>pie</small></div><div class="chart-box"><canvas id="c8"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+        <div class="chart-card"><div class="chart-title">Coupon Usage <small>bar</small></div><div class="chart-box"><canvas id="c9"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+        <div class="chart-card"><div class="chart-title">Order Status <small>donut</small></div><div class="chart-box"><canvas id="c10"></canvas><div class="chart-fallback">Chart.js unavailable</div></div></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <button type="button" id="refreshOrdersBtn">↻ Refresh</button>
+      <div class="spacer"></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div id="content">Loading…</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.CRAFTLINK_ORDERS_CFG = {
+    dailyUrl: "/api/orders/daily",
+    chartsUrl: "/api/orders/charts",
+    catalogueUrl: "{% url 'products:craftlink' %}",
+    loginUrl: "{% url 'accounts:login' %}"
+  };
+</script>
+<script src="{% static 'js/craftlink_orders.js' %}"></script>
+{% endblock %}

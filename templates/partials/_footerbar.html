@@ -1,3 +1,37 @@
-    <footer class="site-footer">
-        <div class="container text-center">手作達人 × 慈善機構 · 社區興趣班與義賣平台</div>
-    </footer>
+{% load static %}
+<footer class="site-footer py-4">
+  <div class="container">
+    <div class="row align-items-center">
+
+      {% comment %} 左側：品牌 + 標語 + 社交圖標 {% endcomment %}
+      <div class="col-12 col-md-6 text-center text-md-left mb-3 mb-md-0">
+        <div class="footer-brand d-flex align-items-center justify-content-center justify-content-md-start mb-2">
+          <img
+            src="{% static 'img/craftlink-logo.svg' %}"
+            alt=""
+            aria-hidden="true"
+            width="24"
+            height="24"
+            class="mr-2"
+          >
+          <span class="fw-bold">CraftLink <span>手作社</span></span>
+        </div>
+        <div class="small text-muted mb-2">手作達人 × 慈善機構 · 社區興趣班與義賣平台</div>
+        {% include 'partials/_social_icons.html' %}
+      </div>
+
+      {% comment %} 右側：法律連結 + 版權 {% endcomment %}
+      <div class="col-12 col-md-6 text-center text-md-right">
+        <div class="footer-legal mb-2">
+          <a href="{% url 'accounts:privacy' %}">隱私政策</a>
+          <span class="mx-1">·</span>
+          <a href="{% url 'accounts:terms' %}">服務條款</a>
+          <span class="mx-1">·</span>
+          <a href="{% url 'accounts:contact' %}">聯絡我們</a>
+        </div>
+        <div class="small text-muted">© 2025 CraftLink 手作社. 版權所有.</div>
+      </div>
+
+    </div>
+  </div>
+</footer>

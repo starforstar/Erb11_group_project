@@ -6,6 +6,45 @@
     <!--<a href="{% url 'courses:home' %}">首頁</a> / 課程列表-->
 </p>
 
+{% for course in extra_courses %}
+<h1 id="course-{{ course.pk }}" class="text-center mb-3">{{ course.title }}</h1>
+<div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
+    {% if "農曆新年" in course.title %}
+    <img
+        src="{% static 'img/HC629-7.jpeg' %}"
+        alt="{{ course.title }}"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    {% elif "手機繩" in course.title %}
+    <img
+        src="{% static 'img/DSC09750-e1767155224874-688x1030.jpg' %}"
+        alt="{{ course.title }}"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    {% elif "仿玻璃" in course.title %}
+    <img
+        src="{% static 'img/IMG_2926-e1787386625552-687x1030.jpg' %}"
+        alt="{{ course.title }}"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    {% elif course.course_image %}
+    <img
+        src="{{ course.course_image.url }}"
+        alt="{{ course.title }}"
+        style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
+    >
+    {% endif %}
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
+    <a href="{% url 'courses:course_detail' course.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
+    text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
+    View Details
+    </a>
+    </div>
+</div>
+{% endfor %}
+
+{% if labubu %}
 <h1 id="course-{{ labubu.pk }}" class="text-center mb-3">Labubu吊帶褲教室</h1>
 <div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
     <img
@@ -15,15 +54,15 @@
     >
     <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
     background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
-    {% if labubu %}
     <a href="{% url 'courses:course_detail' labubu.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
     text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
     View Details
     </a>
-    {% endif %}
     </div>
 </div>
+{% endif %}
 
+{% if origami %}
     <h1 id="course-{{ origami.pk }}" class="text-center mb-3">摺紙與立體紙雕</h1>
 <div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
     <img
@@ -33,15 +72,15 @@
     >
     <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
     background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
-    {% if origami %}
     <a href="{% url 'courses:course_detail' origami.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
     text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
     View Details
     </a>
-    {% endif %}
     </div>
 </div>
+{% endif %}
 
+{% if perfume %}
 <h1 id="course-{{ perfume.pk }}" class="text-center mb-3">調配專屬香水</h1>
 <div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
     <img
@@ -51,15 +90,15 @@
     >
     <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
     background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
-    {% if perfume %}
     <a href="{% url 'courses:course_detail' perfume.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
     text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
     View Details
     </a>
-    {% endif %}
     </div>
 </div>
+{% endif %}
 
+{% if felt %}
 <h1 id="course-{{ felt.pk }}" class="text-center mb-3">羊毛氈</h1>
 <div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
     <img
@@ -69,15 +108,15 @@
     >
     <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
     background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
-    {% if felt %}
     <a href="{% url 'courses:course_detail' felt.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
     text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
     View Details
     </a>
-    {% endif %}
     </div>
 </div>
+{% endif %}
 
+{% if soap %}
 <h1 id="course-{{ soap.pk }}" class="text-center mb-3">天然手工皂</h1>
 <div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
     <img
@@ -86,15 +125,15 @@
         style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;">
     <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
     background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
-    {% if soap %}
     <a href="{% url 'courses:course_detail' soap.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
     text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
     View Details
     </a>
-    {% endif %}
     </div>
 </div>
+{% endif %}
 
+{% if leather %}
 <h1 id="course-{{ leather.pk }}" class="text-center mb-3">塔可手工皮</h1>
 <div class="mx-auto mb-5" style="max-width:750px;width:100%;height:420px;position:relative;overflow:hidden;background:#ddd;">
     <img
@@ -104,13 +143,13 @@
     >
     <div style="position:absolute;left:0;right:0;bottom:0;padding:1rem;
     background:linear-gradient(to top, rgba(0,0,0,.55), transparent);">
-    {% if leather %}
     <a href="{% url 'courses:course_detail' leather.pk %}" style="display:block;text-align:center;padding:.7rem 1rem;color:#fff;
     text-decoration:none;font-weight:600;border:1px solid #fff;background:transparent;">
     View Details
     </a>
-    {% endif %}
+
     </div>
 </div>
+{% endif %}
 
 {% endblock %}

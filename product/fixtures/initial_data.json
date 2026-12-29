@@ -1,0 +1,2180 @@
+[
+  {
+    "model": "product.product",
+    "pk": "1",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Ginger Tabby Cat Plush Onesie with Bell Collar",
+      "name_TC": "橘白虎斑貓毛絨連身衣（附鈴鐺項圈）",
+      "price": "320",
+      "price_US": "41.03",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image001.jpg",
+      "keywords": "Faux fur, Ginger cat, Plush onesie, Bell collar, Velvet ribbon, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "2",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Olive Green Stegosaurus Corduroy Hooded Romper",
+      "name_TC": "橄欖綠劍龍燈芯絨連帽爬服",
+      "price": "340",
+      "price_US": "43.59",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image002.jpg",
+      "keywords": "Micro-plush, Ribbed corduroy, Wool felt, Dinosaur hoodie, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "3",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Royal Navy & Ivory Gold-Braid Prince Uniform",
+      "name_TC": "皇室深藍象牙白金穗王子禮服",
+      "price": "460",
+      "price_US": "58.97",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image003.jpg",
+      "keywords": "Velvet, Gold bullion braid, Crimson sash, Miniature sword, Crown, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "4",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Ivory Tuxedo & Black Waistcoat Formal Suit",
+      "name_TC": "象牙白無尾禮服與黑色馬甲套裝",
+      "price": "420",
+      "price_US": "53.85",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image004.jpg",
+      "keywords": "Suiting wool, Silk satin, Bow tie, White rose boutonniere, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "5",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Blush Pink & Sage Green Embroidered Hanfu Set",
+      "name_TC": "粉霞青瓷刺繡齊胸漢服套裝",
+      "price": "480",
+      "price_US": "61.54",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image005.jpg",
+      "keywords": "Silk chiffon, Floral embroidery, Painted round fan, Hairpins, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "6",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Indigo Pleated Miao Festival Dress & Silver Crown",
+      "name_TC": "靛藍百褶苗族盛裝與銀飾鳳冠",
+      "price": "540",
+      "price_US": "69.23",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image006.jpg",
+      "keywords": "Indigo cotton, Floral embroidery, Pleated skirt, Silver crown, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "7",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Silk Road Crimson Velvet & Ikat Equestrian Ensemble",
+      "name_TC": "絲路酒紅絲絨艾德萊斯綢騎馬服飾",
+      "price": "520",
+      "price_US": "66.67",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image007.jpg",
+      "keywords": "Handwoven ikat, Crimson velvet, Pillbox cap, Plush horse, Saddle, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "8",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Midnight Navy Velvet Evening Gown & Faux-Fur Stole",
+      "name_TC": "午夜深藍絲絨晚禮服與毛絨披肩",
+      "price": "490",
+      "price_US": "62.82",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image008.jpg",
+      "keywords": "Navy velvet, Champagne satin, Faux fur stole, Pearl necklace, Tiara, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "9",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Iridescent Pastel Sequin Mermaid Tail & Shell Top",
+      "name_TC": "幻彩粉嫩亮片美人魚尾與貝殼套裝",
+      "price": "390",
+      "price_US": "50.00",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image009.jpg",
+      "keywords": "Iridescent sequins, Organza fin, Seashell bra, Freshwater pearls, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "10",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Gold-Vein Fluid-Art Marbled Dress & Boots",
+      "name_TC": "粉彩金紋流體畫大理石紋連身裙套裝",
+      "price": "410",
+      "price_US": "52.56",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image010.jpg",
+      "keywords": "Fluid art acrylic, Marbled finish, Pinafore dress, Painted boots, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "11",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Blush Pink Tulle Ballerina Tutu, Pointe Shoes & Pearl Tiara",
+      "name_TC": "粉霞薄紗芭蕾舞裙、足尖鞋與珍珠皇冠套裝",
+      "price": "380",
+      "price_US": "48.72",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image011.jpg",
+      "keywords": "Swiss tulle, Chantilly lace, Faux pearls, Pointe shoes, Tiara, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "12",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Sage Linen Gardener Overalls, Straw Hat & Watering Can Set",
+      "name_TC": "鼠尾草綠亞麻園丁吊帶褲、草帽與銅壺套裝",
+      "price": "430",
+      "price_US": "55.13",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image012.jpg",
+      "keywords": "Washed linen, Straw hat, Knit gloves, Copper watering can, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "13",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Artisan Boulangerie Baker Chef Apron, Toque & Pastry Basket",
+      "name_TC": "手作烘焙坊主廚圍裙、高廚師帽與麵包籃套裝",
+      "price": "410",
+      "price_US": "52.56",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image013.jpg",
+      "keywords": "Cotton gingham, Canvas apron, Chef toque, Wooden rolling pin, Pastries, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "14",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Burgundy Velvet Violin Virtuoso Tailcoat & Violin Set",
+      "name_TC": "酒紅絲絨小提琴演奏家燕尾服與木製提琴套裝",
+      "price": "510",
+      "price_US": "65.38",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image014.jpg",
+      "keywords": "Silk velvet, Gold braid, Lace jabot, Wooden violin, Bow, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "15",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Montmartre Painter Splattered Denim Overalls, Beret & Easel",
+      "name_TC": "蒙馬特畫家潑墨牛仔吊帶褲、格紋貝雷帽與畫架套裝",
+      "price": "450",
+      "price_US": "57.69",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image015.jpg",
+      "keywords": "Distressed denim, Tartan wool beret, Wooden palette, Mini easel, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "16",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Samarkand Crimson Ikat Velvet Vest, Cap & Carved Lute",
+      "name_TC": "撒馬爾罕酒紅艾德萊斯綢刺繡背心與雕花魯特琴套裝",
+      "price": "490",
+      "price_US": "62.82",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image016.jpg",
+      "keywords": "Woven ikat, Embroidered velvet, Pillbox cap, Carved wooden lute, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "17",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Vintage Hickory-Striped Barber Apron, Tool Belt & Pole Set",
+      "name_TC": "復古條紋理髮師圍裙、皮革工具腰帶與燈柱套裝",
+      "price": "440",
+      "price_US": "56.41",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image017.jpg",
+      "keywords": "Hickory cotton, Leather tool belt, Mini shears, Barber pole, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "18",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Celadon Silk Embroidered Hanfu, Pearl Crown & Round Fan",
+      "name_TC": "青瓷綠真絲刺繡漢服、珍珠流蘇鳳冠與團扇套裝",
+      "price": "520",
+      "price_US": "66.67",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image018.jpg",
+      "keywords": "Silk organza, Floral embroidery, Pearl-tassel crown, Round fan, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "19",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Crimson Phoenix Gold-Thread Bridal Qungua & Crown",
+      "name_TC": "大紅金線龍鳳刺繡裙褂、鳳冠與團扇套裝",
+      "price": "580",
+      "price_US": "74.36",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image019.jpg",
+      "keywords": "Red silk brocade, Gold-thread embroidery, Phoenix crown, Pearl tassels, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "20",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Ivory Chantilly Lace Bridal Gown, Rose Veil & Bouquet",
+      "name_TC": "象牙白蕾絲婚紗、玫瑰花環頭紗與手捧花套裝",
+      "price": "550",
+      "price_US": "70.51",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image020.jpg",
+      "keywords": "Bridal tulle, Scalloped lace, Rose crown veil, Bridal bouquet, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "21",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Navy & Crimson Reflective Firefighter Uniform, Visor Helmet & Axe Set",
+      "name_TC": "深藍紅反光消防員制服、面罩頭盔與消防斧套裝",
+      "price": "440",
+      "price_US": "56.41",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image021.jpg",
+      "keywords": "Cotton twill, Reflective stripes, Visor helmet, Fire hose, Fire axe, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "22",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Mustard Knit Cardigan, Embroidered Sage Pinafore & Crochet Crown",
+      "name_TC": "芥末黃針織開襟衫、刺繡鼠尾草綠背心裙與鉤針皇冠套裝",
+      "price": "460",
+      "price_US": "58.97",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image022.jpg",
+      "keywords": "Merino wool knit, Embroidered linen, Crochet crown, Mary Janes, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "23",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Frontier Tan Fringed Suede Cowboy Jacket, Felt Hat & Lasso Set",
+      "name_TC": "西部棕流蘇麂皮牛仔外套、毛氈牛仔帽與套索套裝",
+      "price": "470",
+      "price_US": "60.26",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image023.jpg",
+      "keywords": "Faux suede fringe, Wool felt hat, Red bandana, Denim, Hemp lasso, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "24",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Quilted Ivory Astronaut Spacesuit, Bubble Helmet & Star Wand Set",
+      "name_TC": "菱格象牙白太空人宇航服、透明面罩頭盔與星星棒套裝",
+      "price": "490",
+      "price_US": "62.82",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image024.jpg",
+      "keywords": "Quilted satin-cotton, Bubble visor helmet, Backpack, Silver boots, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "25",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Rosebud Floral Cotton Dress, Embroidered Crochet Bonnet & Bouquet",
+      "name_TC": "玫瑰花蕾棉質連身裙、刺繡鉤針軟帽與乾燥花束套裝",
+      "price": "420",
+      "price_US": "53.85",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image025.jpg",
+      "keywords": "Cotton lawn, Crochet yarn, Floral embroidery, Dried bouquet, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "26",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Crimson Velvet Holiday Santa Dress, Fur-Trim Hat & Gift Box Set",
+      "name_TC": "酒紅絲絨聖誕老人連身裙、毛絨聖誕帽與禮盒套裝",
+      "price": "410",
+      "price_US": "52.56",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image026.jpg",
+      "keywords": "Crimson silk velvet, Faux fur trim, Santa hat, Striped tights, Gift box, Doll Couture"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "27",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Custom Embroidered Wildflower Meadow Linen & Leather Luggage Tag",
+      "name_TC": "客製刺繡野花田園亞麻皮革行李吊牌",
+      "price": "240",
+      "price_US": "30.77",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image027.jpg",
+      "keywords": "Belgian linen, Hand embroidery, Saddle leather, Brass buckle, Custom name"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "28",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Handwoven Rattan Mini Tote Basket with Engraved Leather Name Tag",
+      "name_TC": "手工編織藤編迷你手提籃（附雷射刻字皮革吊牌）",
+      "price": "360",
+      "price_US": "46.15",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image028.jpg",
+      "keywords": "Natural rattan, Linen liner, Vegetable-tanned leather, Engraved tag"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "29",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Custom Pastel Pink Starlight Heart Liquid-Shaker Resin Keychain",
+      "name_TC": "客製粉嫩星光愛心流沙滴膠鑰匙圈掛飾",
+      "price": "190",
+      "price_US": "24.36",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image029.jpg",
+      "keywords": "UV resin, Liquid shaker, Holographic stars, 24k gold foil, Custom name"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "30",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Strawberry & Cream Whipped Decoden Phone Case with Waffles",
+      "name_TC": "粉彩草莓奶油仿真擠花手機殼（附鬆餅與小熊配件）",
+      "price": "260",
+      "price_US": "33.33",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image030.jpg",
+      "keywords": "Whipped silicone cream, Resin strawberries, Mini waffles, Gummy bears"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "31",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Painted Ginger Cat & Daisy Speckled Stoneware Mug",
+      "name_TC": "手繪橘貓與雛菊斑點粗陶馬克杯",
+      "price": "280",
+      "price_US": "35.90",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image031.jpg",
+      "keywords": "Speckled stoneware, Hand-painted, Ginger cat, Daisies, Glazed ceramic"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "32",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Freshwater Pearl, Frosted Star & Cherry Beaded Phone Strap",
+      "name_TC": "粉彩淡水珍珠、磨砂星星與櫻桃串珠手機腕帶（附亞麻束口袋）",
+      "price": "210",
+      "price_US": "26.92",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image032.jpg",
+      "keywords": "Freshwater pearls, Frosted glass beads, Cherry charm, Linen pouch"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "33",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Retro Ochre, Terracotta & Navy Punch-Needle Floral Wool Cushion Cover",
+      "name_TC": "復古赭黃、赤陶與深藍戳繡花卉羊毛抱枕套",
+      "price": "380",
+      "price_US": "48.72",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image033.jpg",
+      "keywords": "New Zealand wool, Punch-needle tufted, Retro floral, Cushion cover"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "34",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Custom Gold-Leaf Ginkgo & Prussian Blue Watercolor Cotton Bookmark",
+      "name_TC": "客製金箔銀杏與普魯士藍水彩手撕棉紙書籤",
+      "price": "150",
+      "price_US": "19.23",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image034.jpg",
+      "keywords": "300gsm cotton rag paper, Gold leaf, Watercolor, Ginkgo leaves, Custom name"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "35",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Custom Amigurumi Acorn & Toadstool Crochet Keychain with Birch Disc",
+      "name_TC": "客製鉤針橡果與紅白蘑菇毛線鑰匙圈（附雷射刻字樺木牌）",
+      "price": "210",
+      "price_US": "26.92",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image035.jpg",
+      "keywords": "Combed cotton yarn, Crochet amigurumi, Brass bell, Engraved birch wood"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "36",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Custom Turquoise & Gold-Vein Marbled Coptic-Stitched Journal",
+      "name_TC": "客製松石藍金紋大理石花紋科普特線裝手工筆記本",
+      "price": "350",
+      "price_US": "44.87",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image036.jpg",
+      "keywords": "Hand-marbled paper, Coptic stitch, Waxed linen thread, Leather label"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "37",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Custom Amber Crescent Moon & Olive Leaf Stained Glass Suncatcher",
+      "name_TC": "客製琥珀新月與橄欖葉蒂凡尼彩繪玻璃掛飾（附刻字黃銅牌）",
+      "price": "420",
+      "price_US": "53.85",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image037.jpg",
+      "keywords": "Cathedral stained glass, Copper foil, Brass chain, Engraved brass tag"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "38",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Botanical Paper-Quilled Floral Monogram Shadowbox Frame",
+      "name_TC": "植物花卉紙捲衍紙藝術字母立體相框擺件",
+      "price": "390",
+      "price_US": "50.00",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image038.jpg",
+      "keywords": "Acid-free quilling paper, Rolled paper filigree, Monogram, Oak frame"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "39",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Oxidized Copper Wire-Wrapped Raw Purple Amethyst Crystal Necklace",
+      "name_TC": "復古紫銅手工繞線天然紫水晶原石吊墜項鍊",
+      "price": "340",
+      "price_US": "43.59",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image039.jpg",
+      "keywords": "Natural raw amethyst, Oxidized copper wire, Hand wire-wrapped, Copper chain"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "40",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pressed Wildflower & Fern Antique Brass Floating Glass Frame",
+      "name_TC": "壓花野花與蕨類復古黃銅雙層玻璃懸浮擺件相框",
+      "price": "310",
+      "price_US": "39.74",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image040.jpg",
+      "keywords": "Pressed wildflowers, Fern leaves, Double glass, Antique brass frame"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "41",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Strawberry & Matcha Whipped-Cream Parfait Soy Candle in Fluted Glass",
+      "name_TC": "草莓抹茶鮮奶油芭菲杯造型大豆蠟香氛蠟燭",
+      "price": "240",
+      "price_US": "30.77",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image041.jpg",
+      "keywords": "Soy wax, Fluted glass, Dessert candle, Strawberry, Matcha, Whipped wax"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "42",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Sage & Buttercream Checkerboard Daisy Hand-Tufted Wavy Mirror",
+      "name_TC": "鼠尾草綠奶油黃棋盤格雛菊手工簇絨波浪桌面鏡",
+      "price": "460",
+      "price_US": "58.97",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image042.jpg",
+      "keywords": "Hand-tufted wool, Wavy mirror, Checkerboard, Daisy floral, Tabletop decor"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "43",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pressed Blue Forget-Me-Not, Baby's Breath & Gold-Foil Resin Necklace",
+      "name_TC": "真花藍色勿忘我與滿天星金箔滴膠橢圓吊墜項鍊",
+      "price": "250",
+      "price_US": "32.05",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image043.jpg",
+      "keywords": "Pressed forget-me-nots, Gold foil, UV resin, 18k gold-plated brass"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "44",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Sunset Meadow Creek & Lupine 3D Thread-Painting Embroidery Hoop",
+      "name_TC": "日落野花溪流與羽扇豆立體刺繡木框壁飾",
+      "price": "480",
+      "price_US": "61.54",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image044.jpg",
+      "keywords": "DMC cotton floss, Belgian linen, Beechwood hoop, 3D thread painting"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "45",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Turquoise, Lavender & Gold-Vein Fluid-Art Bear Figurine",
+      "name_TC": "粉彩松石綠薰衣草紫金紋流體畫暴力熊公仔擺件",
+      "price": "450",
+      "price_US": "57.69",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image045.jpg",
+      "keywords": "Vinyl art collectible, Acrylic fluid art, Marbled swirl, Gold metallic"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "46",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Sleeping Ginger Cat & Fern Linocut Block-Printed Stationery Set",
+      "name_TC": "睡貓與蕨類植物手工橡皮章版畫明信片與吊牌套裝",
+      "price": "180",
+      "price_US": "23.08",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image046.jpg",
+      "keywords": "Linocut block print, 300gsm cotton paper, Botanical cat, Gift tags"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "47",
+    "fields": {
+      "product_type": "Plush & Apparel",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Rose-Gold Metallic Boucle Tweed Jacket, Pearl Beret & Bag Set",
+      "name_TC": "粉金亮絲粗花呢外套、珍珠貝雷帽、鉤針小包與皮鞋套裝",
+      "price": "540",
+      "price_US": "69.23",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image047.jpg",
+      "keywords": "Metallic boucle tweed, Ruffle blouse, Pearl beret, Crochet purse, Mary Janes"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "48",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Celadon Ice-Crackle Glazed Wheel-Thrown Stoneware Tea Cup",
+      "name_TC": "青瓷冰裂紋釉手工拉坯粗陶茶杯",
+      "price": "260",
+      "price_US": "33.33",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image048.jpg",
+      "keywords": "Stoneware clay, Celadon crackle glaze, Wheel-thrown, Tea cup, Ceramic"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "49",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Illuminated Two-Story European Bookshop Wooden Book Nook",
+      "name_TC": "暖光雙層歐式復古書店小巷雷射木雕書立擺件",
+      "price": "580",
+      "price_US": "74.36",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image049.jpg",
+      "keywords": "Baltic birch plywood, Laser-cut diorama, Warm LED lights, Spiral staircase"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "50",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Translucent Pink Sakura & 24k Gold-Leaf Resin Keychain",
+      "name_TC": "透粉櫻花與24K金箔立體滴膠鑰匙圈（附花瓣吊墜）",
+      "price": "180",
+      "price_US": "23.08",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image050.jpg",
+      "keywords": "Crystal UV resin, 24k gold leaf, Glitter, Rhodium clasp, Sakura blossom"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "51",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Blood Orange, Eucalyptus & Fern Linocut Organic Cotton Tote Bag",
+      "name_TC": "血橙尤加利葉與蕨類手工橡皮章版畫有機棉帆布托特包",
+      "price": "260",
+      "price_US": "33.33",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image051.jpg",
+      "keywords": "Organic cotton canvas, Linocut block print, Blood orange, Fern leaves"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "52",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Custom Pastel Glass Flower, Star, Gummy Bear & Cherry Phone Lanyard",
+      "name_TC": "客製粉彩玻璃花朵、星星、小熊與櫻桃串珠手機掛繩",
+      "price": "200",
+      "price_US": "25.64",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image052.jpg",
+      "keywords": "Freshwater pearls, Acrylic flower beads, Letter beads, Gummy bear, Cherry"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "53",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Coral, Cream & Teal Peony Paper-Quilled Floral Shadowbox Frame",
+      "name_TC": "珊瑚粉奶油白與青瓷綠牡丹衍紙立體花卉相框壁飾",
+      "price": "420",
+      "price_US": "53.85",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image053.jpg",
+      "keywords": "Archival quilling paper, Rolled paper filigree, Coral peony, Wood shadowbox"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "54",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Woven Natural Indigo & Ecru Diamond Cotton Ikat Wall Tapestry",
+      "name_TC": "手工織布天然靛藍與本白菱格棉質扎染掛毯壁飾",
+      "price": "390",
+      "price_US": "50.00",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image054.jpg",
+      "keywords": "Hand-spun cotton, Natural indigo dye, Loom-woven ikat, Wooden dowel"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "55",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Wheel-Thrown Unglazed Red Terracotta Twin-Handle Amphora Vase",
+      "name_TC": "手工拉坯素燒紅陶雙耳古典雙把花瓶",
+      "price": "340",
+      "price_US": "43.59",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image055.jpg",
+      "keywords": "Red earthenware clay, Unglazed terracotta, Wheel-thrown, Twin handles"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "56",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Blush Mulberry Silk Velvet Ronghua Peony Hairpin with Pearl Buds",
+      "name_TC": "粉霞桑蠶絲絨非遺絨花牡丹步搖髮簪（附珍珠花蕾）",
+      "price": "380",
+      "price_US": "48.72",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image056.jpg",
+      "keywords": "Mulberry silk velvet, Traditional Ronghua, Brass hairpin, Freshwater pearls"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "57",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Tooled Western Floral Full-Grain Leather Journal Cover",
+      "name_TC": "手工雕花唐草紋植鞣頭層牛皮筆記本封套（附搭扣帶）",
+      "price": "490",
+      "price_US": "62.82",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image057.jpg",
+      "keywords": "Full-grain veg-tan leather, Hand-tooled floral, Waxed thread, Snap strap"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "58",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Amigurumi Crochet Teddy Bear Keychain with Strawberry Hat & Berry",
+      "name_TC": "手工鉤針草莓帽小熊毛線玩偶鑰匙圈掛飾（附草莓與鈴鐺）",
+      "price": "220",
+      "price_US": "28.21",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image058.jpg",
+      "keywords": "Combed cotton yarn, Crochet amigurumi, Strawberry hat, Gold clasp, Bell"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "59",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Sculpted Needle-Felted Shiba Inu Puppy with Red Knit Scarf",
+      "name_TC": "純手工羊毛氈柴犬幼犬擺件（附手織大紅流蘇圍巾）",
+      "price": "360",
+      "price_US": "46.15",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image059.jpg",
+      "keywords": "100% Merino wool roving, Needle-felted, Shiba Inu puppy, Hand-knitted scarf"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "60",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Pink & Cream Plush Chenille Tulip & Daisy Bouquet",
+      "name_TC": "粉白毛絨扭扭棒鬱金香與雛菊手工花束（附緞帶包裝）",
+      "price": "250",
+      "price_US": "32.05",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image060.jpg",
+      "keywords": "Plush chenille stems, Pipe-cleaner flowers, Pastel tulips, Satin ribbon"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "61",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Pink, Lilac & Cream Scalloped Daisy Punch-Needle Coaster",
+      "name_TC": "粉紅丁香紫奶油白波浪邊雛菊戳繡杯墊",
+      "price": "160",
+      "price_US": "20.51",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image061.jpg",
+      "keywords": "Cotton-wool yarn, Punch-needle tufted, Scalloped daisy, Mug rug, Coaster"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "62",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Saddle-Stitched Cognac Full-Grain Veg-Tan Leather Cardholder",
+      "name_TC": "手工馬鞍針縫干邑棕植鞣頭層牛皮卡套",
+      "price": "290",
+      "price_US": "37.18",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image062.jpg",
+      "keywords": "Italian veg-tan leather, Waxed linen thread, Saddle-stitched, Card wallet"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "63",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Folded Indigo & Crimson Gold-Stamped Yuzen Washi Crane",
+      "name_TC": "手工摺紙靛藍朱紅燙金友禪和紙千紙鶴擺件",
+      "price": "240",
+      "price_US": "30.77",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image063.jpg",
+      "keywords": "Japanese Yuzen washi paper, Gold-stamped chiyogami, Hand-folded origami"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "64",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Coral, Turquoise & Cream Miyuki Seed-Bead Loom Bracelet",
+      "name_TC": "珊瑚粉松石藍米白日本米珠織布機菱格手鍊（附鍍金扣鏈）",
+      "price": "230",
+      "price_US": "29.49",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image064.jpg",
+      "keywords": "Miyuki glass seed beads, Loom-beaded, Chevron geometric, Gold-plated clasp"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "65",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Dried Blood Orange, Lavender, Rosemary & Rosebud Wax Sachet",
+      "name_TC": "乾血橙薰衣草迷迭香與玫瑰花蕾香氛蠟片掛飾（附紗帶與亞麻袋）",
+      "price": "170",
+      "price_US": "21.79",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image065.jpg",
+      "keywords": "Soy & beeswax, Dried blood orange, Lavender, Rosemary, Rosebuds, Silk ribbon"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "66",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Rainbow Heishi Clay Bead Stretch Bracelet with Smiley Charm",
+      "name_TC": "粉彩彩虹軟陶扁珠彈力手鍊（附笑臉與淡水珍珠吊墜）",
+      "price": "160",
+      "price_US": "20.51",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image066.jpg",
+      "keywords": "Polymer clay heishi discs, Gold enamel smiley charm, Freshwater pearl"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "67",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Painted Lavender & Wildflower Fluted Porcelain Trinket Dish",
+      "name_TC": "手繪薰衣草與野花波浪邊描金白瓷首飾收納盤",
+      "price": "240",
+      "price_US": "30.77",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image067.jpg",
+      "keywords": "Fine porcelain, Hand-painted underglaze, 24k gold luster rim, Ring dish"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "68",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Soldered Crimson Rose & Amber Stained Glass Suncatcher",
+      "name_TC": "手工焊錫紅玫瑰與琥珀教堂彩繪玻璃圓形掛飾（附木支架）",
+      "price": "480",
+      "price_US": "61.54",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image068.jpg",
+      "keywords": "Cathedral stained glass, Copper foil, Crimson rose, Wooden display stand"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "69",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Tooled Basketweave & Western Floral Leather Bifold Wallet",
+      "name_TC": "手工壓紋編織與唐草雕花植鞣牛皮對折短夾",
+      "price": "460",
+      "price_US": "58.97",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image069.jpg",
+      "keywords": "Full-grain veg-tan leather, Hand-tooled floral, Basketweave stamping"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "70",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Coneflower, Lavender & Woven Rose Embroidery Hoop",
+      "name_TC": "粉彩松果菊薰衣草與立體捲線玫瑰手工刺繡山毛櫸木框",
+      "price": "320",
+      "price_US": "41.03",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image070.jpg",
+      "keywords": "DMC cotton floss, Natural linen, Beechwood hoop, Hand-embroidery"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "71",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Soldered Geometric Polyhedral Stained Glass Terrarium",
+      "name_TC": "手工焊錫幾何多面體彩繪玻璃多肉植物生態缸",
+      "price": "450",
+      "price_US": "57.69",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image071.jpg",
+      "keywords": "Clear sheet glass, Copper foil, Dark patina, Succulents, Cushion moss"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "72",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Turquoise, Blush & Gold-Vein Marbled Coptic Journal",
+      "name_TC": "粉彩松石藍柔粉金紋大理石花紋科普特線裝手工筆記本",
+      "price": "340",
+      "price_US": "43.59",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image072.jpg",
+      "keywords": "Hand-marbled cotton paper, Coptic stitch, Waxed linen thread, Journal"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "73",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Turkish Mosaic Starlight Stained Glass & Brass Table Lamp",
+      "name_TC": "土耳其馬賽克星光彩繪玻璃與復古黃銅檯燈",
+      "price": "560",
+      "price_US": "71.79",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image073.jpg",
+      "keywords": "Hand-cut mosaic glass, Glass beads, Antique brass base, Star pattern"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "74",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Wood-Burned Pyrography Alpine Mountain Live-Edge Wood Slice",
+      "name_TC": "手工火燒烙畫雪山溪流與營地原木樹皮年輪擺件",
+      "price": "330",
+      "price_US": "42.31",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image074.jpg",
+      "keywords": "Kiln-dried basswood slab, Pyrography wood burning, Live-edge bark"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "75",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Woven Kilim Ochre, Terracotta & Slate-Blue Wool Tapestry",
+      "name_TC": "手工織布基里姆赭黃赤陶與岩藍幾何羊毛迷你掛毯",
+      "price": "350",
+      "price_US": "44.87",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image075.jpg",
+      "keywords": "Hand-spun sheep wool, Cotton warp fringe, Kilim weave, Geometric diamond"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "76",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Tiffany-Style Jeweled Dragonfly Stained Glass Dome Table Lamp",
+      "name_TC": "蒂凡尼風格寶石蜻蜓彩繪玻璃圓頂檯燈（附復古青銅樹幹底座）",
+      "price": "680",
+      "price_US": "87.18",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image076.jpg",
+      "keywords": "Opalescent stained glass, Copper foil, Cast bronze base, Dragonfly lamp"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "77",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Turquoise, Rose & Gold Rhinestone Mandala Cork Coaster",
+      "name_TC": "粉彩松石藍玫瑰粉金色水鑽曼陀羅鑽石畫軟木杯墊",
+      "price": "150",
+      "price_US": "19.23",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image077.jpg",
+      "keywords": "Faceted resin rhinestones, Natural cork backing, Mandala diamond art"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "78",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Painted Wildflower Beeswax-Soy Taper Candle with Holder",
+      "name_TC": "手繪野花植物蜂蠟大豆長桿餐桌蠟燭（附斑點粗陶燭台）",
+      "price": "210",
+      "price_US": "26.92",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image078.jpg",
+      "keywords": "Beeswax-soy blend, Hand-painted botanicals, Speckled ceramic holder"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "79",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Soldered Amber Honeycomb & Monstera Leaf Suncatcher",
+      "name_TC": "手工焊錫琥珀蜂巢與斑葉龜背竹彩繪玻璃陽光捕手掛飾",
+      "price": "390",
+      "price_US": "50.00",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image079.jpg",
+      "keywords": "Cathedral & iridescent glass, Copper foil, Amber honeycomb, Monstera leaf"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "80",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Engraved Constellation Brass Crescent Moon & Crystal Suncatcher",
+      "name_TC": "刻紋星座黃銅新月與星芒多面切割水晶稜鏡陽光捕手掛飾",
+      "price": "280",
+      "price_US": "35.90",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image080.jpg",
+      "keywords": "Etched raw brass, Constellation engraving, Faceted crystal teardrop prism"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "81",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Knotted Natural Cotton Diamond-Lattice Macrame Hanging",
+      "name_TC": "手工編織天然本白棉繩菱格紋流蘇掛毯壁飾（附原木掛桿）",
+      "price": "360",
+      "price_US": "46.15",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image081.jpg",
+      "keywords": "Unbleached cotton cord, Hardwood dowel, Hand-knotted macrame, Diamond lattice"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "82",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Layered Boho V-Chevron Natural Cotton Macrame on Driftwood",
+      "name_TC": "多層次波希米亞V字流蘇天然棉繩漂流木掛毯壁飾",
+      "price": "490",
+      "price_US": "62.82",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image082.jpg",
+      "keywords": "3-ply cotton rope, Natural driftwood, Layered chevron macrame, Fringe"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "83",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Woven Oatmeal Flax Linen Table Runner with Stripes",
+      "name_TC": "手工織布燕麥色亞麻赤陶鼠尾草綠條紋流蘇桌旗",
+      "price": "320",
+      "price_US": "41.03",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image083.jpg",
+      "keywords": "100% pure flax linen, Hand-woven stripes, Knotted fringe, Terracotta"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "84",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Pink & Cream Whipped-Silicone Sleeping Bunny Hair Clip",
+      "name_TC": "粉白奶油擠花睡兔與草莓立體滴膠髮夾",
+      "price": "140",
+      "price_US": "17.95",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image084.jpg",
+      "keywords": "Whipped silicone cream, Resin bunny, Mini strawberries, Alligator hair clip"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "85",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Stitched Cognac Veg-Tan Leather Basketweave Satchel Bag",
+      "name_TC": "手工馬鞍針縫干邑棕植鞣牛皮編織紋翻蓋斜背包（附黃銅扣）",
+      "price": "650",
+      "price_US": "83.33",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image085.jpg",
+      "keywords": "Full-grain veg-tan leather, Basketweave stamped flap, Solid brass buckle"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "86",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Tooled Western Floral & Basketweave Heavyweight Leather Belt",
+      "name_TC": "手工唐草雕花與編織壓紋重磅植鞣頭層牛皮腰帶（附復古黃銅扣）",
+      "price": "440",
+      "price_US": "56.41",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image086.jpg",
+      "keywords": "Full-grain veg-tan leather, Hand-tooled floral, Basketweave, Brass buckle"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "87",
+    "fields": {
+      "product_type": "Leather & Textiles",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Woven Natural Indigo & Ecru Diamond Cotton Ikat (Edition II)",
+      "name_TC": "手工織布天然靛藍與本白菱格棉質扎染掛毯壁飾（典藏版）",
+      "price": "390",
+      "price_US": "50.00",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image087.jpg",
+      "keywords": "Hand-spun cotton, Natural indigo dye, Loom-woven ikat, Wooden dowel"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "88",
+    "fields": {
+      "product_type": "Resin & Jewelry",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pressed Pink Sakura Blossom, Fern & 24k Gold Resin Bookmark",
+      "name_TC": "真花粉色櫻花蕨類葉與24K金箔水晶滴膠流蘇書籤",
+      "price": "160",
+      "price_US": "20.51",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image088.jpg",
+      "keywords": "Crystal UV resin, Pressed sakura, Fern leaves, 24k gold foil, Silk tassel"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "89",
+    "fields": {
+      "product_type": "Home & Glass",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Soldered Octagonal Iridescent & Amber Glass Jewelry Casket",
+      "name_TC": "手工焊錫八角幻彩壓花玻璃與琥珀菱格珠寶首飾盒",
+      "price": "470",
+      "price_US": "60.26",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image089.jpg",
+      "keywords": "Iridescent textured glass, Amber cathedral glass, Copper foil, Brass latch"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "90",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Silver Wire-Wrapped Double-Gourd Glass Potion Bottle with Amethyst",
+      "name_TC": "銀線繞絲淡水珍珠雙葫蘆玻璃香薰瓶（附天然紫水晶原石瓶塞）",
+      "price": "410",
+      "price_US": "52.56",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image090.jpg",
+      "keywords": "Hand-blown glass, Silver-plated wire wrap, Freshwater pearls, Raw amethyst"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "91",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Uji Matcha, Green Tea Leaf & Rolled Oat Cold-Process Soap",
+      "name_TC": "宇治抹茶綠茶葉與燕麥渲染冷製手工香氛皂",
+      "price": "140",
+      "price_US": "17.95",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image091.jpg",
+      "keywords": "Cold-process soap, Uji matcha, Rolled oats, Shea butter, Botanical swirl"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "92",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Folded Gradient Vermilion & Ivory Washi Origami Koi",
+      "name_TC": "手工濕摺漸層朱紅象牙白和紙錦鯉雕塑擺件（附磨砂浪花底座）",
+      "price": "460",
+      "price_US": "58.97",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image092.jpg",
+      "keywords": "Gradient Japanese washi, Wet-folding origami, Frosted acrylic stand, Koi"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "93",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Stained Glass Mosaic Perfume Bottle with Hammered Copper Cap",
+      "name_TC": "彩繪玻璃馬賽克外殼香水瓶（附錘紋紅銅球形瓶蓋）",
+      "price": "430",
+      "price_US": "55.13",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image093.jpg",
+      "keywords": "Stained glass mosaic, Copper foil, Hammered copper stopper, Blown glass"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "94",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Ruby Glass Crescent Moon Perfume Decanter with Sculpted Roses",
+      "name_TC": "寶石紅玻璃新月浮雕玫瑰香水瓶（附水晶玻璃滴棒）",
+      "price": "480",
+      "price_US": "61.54",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image094.jpg",
+      "keywords": "Hand-blown ruby glass, Sculpted glass roses, Flame finial stopper"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "95",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Celadon Crackle-Glaze Kintsugi Diffuser Bottle with Pearl Lid",
+      "name_TC": "青瓷冰裂紋金繕陶瓷擴香瓶（附螺鈿貝母鑲嵌胡桃木蓋）",
+      "price": "510",
+      "price_US": "65.38",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image095.jpg",
+      "keywords": "Celadon crackle ceramic, Gold kintsugi lines, Mother-of-pearl inlay, Walnut"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "96",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Strawberry & Whipped Cream Cupcake Artisan Cold-Process Soap",
+      "name_TC": "草莓鮮奶油杯子蛋糕造型冷製手工甜品香氛皂",
+      "price": "160",
+      "price_US": "20.51",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image096.jpg",
+      "keywords": "Whipped soap frosting, Cold-process base, Strawberry soap, Chamomile"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "97",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Folded Crimson & Gold Yuzen Washi Origami Fox Sculpture",
+      "name_TC": "手工摺紙朱紅燙金花卉友禪和紙九尾狐狸雕塑（附原木底座）",
+      "price": "440",
+      "price_US": "56.41",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image097.jpg",
+      "keywords": "Japanese Yuzen washi, Gold-stamped chiyogami, Wet-folding origami, Fox"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "98",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Metallic Navy, Teal & Gold 3D Paper-Quilled Butterfly Sculpture",
+      "name_TC": "金屬光澤深藍松石綠與金邊3D立體衍紙鳳蝶標本雕塑",
+      "price": "390",
+      "price_US": "50.00",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image098.jpg",
+      "keywords": "Metallic quilling strips, Gold-edged paper filigree, 3D butterfly"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "99",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Wet-Folded Terracotta Mulberry Paper African Elephant Sculpture",
+      "name_TC": "手工濕摺赤陶色桑皮紙非洲象雕塑擺件",
+      "price": "420",
+      "price_US": "53.85",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image099.jpg",
+      "keywords": "Handmade mulberry paper, Wet-folding origami, Textured bark paper, Elephant"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "100",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Wet-Folded Taupe & Silver-White Mulberry Paper Barn Owl",
+      "name_TC": "手工濕摺灰褐銀白雙色桑皮紙倉鴞貓頭鷹雕塑（附漂流木石座）",
+      "price": "490",
+      "price_US": "62.82",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image100.jpg",
+      "keywords": "Dual-tone mulberry paper, Wet-folding origami, Driftwood perch, Barn owl"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "101",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Woven Rattan-Wrapped Amber Glass Amphora Apothecary Bottle",
+      "name_TC": "手工藤編包覆琥珀色玻璃雙耳香薰瓶（附橄欖木瓶塞）",
+      "price": "380",
+      "price_US": "48.72",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image101.jpg",
+      "keywords": "Amber glass, Handwoven rattan, Olive wood stopper, Brass collar"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "102",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Geometric Tessellated Emerald-Teal Japanese Paper Sea Turtle",
+      "name_TC": "幾何鑲嵌翠綠色和紙海龜立體摺紙雕塑",
+      "price": "450",
+      "price_US": "57.69",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image102.jpg",
+      "keywords": "Tessellated origami, Emerald Japanese paper, Geometric shell, Sea turtle"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "103",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Fluted Amber Glass Apothecary Oil Bottle with Wax-Sealed Twine",
+      "name_TC": "直紋琥珀色玻璃精油分裝瓶（附火漆麻繩封蠟與胡桃木蓋）",
+      "price": "260",
+      "price_US": "33.33",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image103.jpg",
+      "keywords": "Fluted amber glass, Walnut wood cap, Hemp twine, Wax seal, Essential oil"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "104",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Natural Indigo & Creamy Shea Butter Marbled Cold-Process Soap",
+      "name_TC": "天然靛藍與乳木果油大理石渲染冷製手工皂",
+      "price": "145",
+      "price_US": "18.59",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image104.jpg",
+      "keywords": "Cold-process soap, Natural indigo powder, Shea butter, Olive oil"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "105",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Articulated-Scale Ochre Mulberry Paper Pangolin Origami",
+      "name_TC": "層疊鱗片赭棕色桑皮紙穿山甲立體摺紙雕塑",
+      "price": "520",
+      "price_US": "66.67",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image105.jpg",
+      "keywords": "Handmade mulberry paper, Wet-folding origami, Tessellated scales, Pangolin"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "106",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pastel Terrazzo Confetti Arch Cold-Process Artisan Soap Bar",
+      "name_TC": "粉彩水磨石碎花拱門造型冷製手工香氛皂",
+      "price": "150",
+      "price_US": "19.23",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image106.jpg",
+      "keywords": "Cold-process soap, Terrazzo soap embeds, Arch bar, Coconut oil, Shea butter"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "107",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Sparkling Purple Amethyst Geode & Gold-Leaf Crystal Soap",
+      "name_TC": "閃耀紫水晶晶洞與金箔紋理冷製手工水晶皂",
+      "price": "185",
+      "price_US": "23.72",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image107.jpg",
+      "keywords": "Glycerin & cold-process soap, Crystal clusters, Gold mica vein, Amethyst"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "108",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Embossed Honeycomb Raw Honey, Beeswax & Charcoal Oval Soap",
+      "name_TC": "立體蜂巢紋原蜜蜂蠟與竹炭渲染橢圓手工皂",
+      "price": "155",
+      "price_US": "19.87",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image108.jpg",
+      "keywords": "Cold-process soap, Raw honey, Beeswax, Activated charcoal, Honeycomb"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "109",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Pressed Daisy, Baby's Breath & Fern Botanical Glycerin Soap",
+      "name_TC": "壓花雛菊滿天星與蕨葉透明甘油植物標本手工皂",
+      "price": "165",
+      "price_US": "21.15",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image109.jpg",
+      "keywords": "Translucent glycerin soap, Pressed daisies, Baby's breath, Fern leaves"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "110",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Sweet Orange & Calendula Petal Swirl Cold-Process Soap",
+      "name_TC": "甜橙精油與金盞花瓣渲染冷製手工香氛皂",
+      "price": "145",
+      "price_US": "18.59",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image110.jpg",
+      "keywords": "Cold-process soap, Sweet orange essential oil, Dried calendula petals"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "111",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Hand-Carved 3D Relief Blush Peony & Sage Leaf Shea Soap",
+      "name_TC": "手工立體浮雕粉嫩牡丹與青綠葉片乳木果油香氛皂",
+      "price": "220",
+      "price_US": "28.21",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image111.jpg",
+      "keywords": "Cold-process soap, Hand-carved relief, Blush peony, Botanical mica"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "112",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Metallic Crimson Foil-Backed Washi Hercules Beetle Origami",
+      "name_TC": "金屬酒紅和紙複合箔片長戟大兜蟲立體摺紙標本雕塑",
+      "price": "480",
+      "price_US": "61.54",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image112.jpg",
+      "keywords": "Metallic foil-backed washi, Complex origami, Hercules beetle"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "113",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Sandalwood, Cedarwood & Cinnamon Swirl Cold-Process Soap",
+      "name_TC": "檀香雪松與肉桂木質調渲染冷製手工香氛皂",
+      "price": "150",
+      "price_US": "19.23",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image113.jpg",
+      "keywords": "Cold-process soap, Sandalwood essential oil, Cinnamon bark, Cedar"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "114",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Frosted Rose-Quartz Faceted Perfume Bottle with Pressed Sakura",
+      "name_TC": "磨砂粉晶八角玻璃壓花櫻花香水瓶（附胡桃木金環瓶蓋）",
+      "price": "390",
+      "price_US": "50.00",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image114.jpg",
+      "keywords": "Frosted pink glass, Pressed sakura, Baby's breath, Walnut wood cap"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "115",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Emerald-Green Hand-Gilded Botanical Glass Decanter with Crystal",
+      "name_TC": "祖母綠手繪描金藤蔓葉片玻璃香薰瓶（附多面切割水晶瓶塞）",
+      "price": "460",
+      "price_US": "58.97",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image115.jpg",
+      "keywords": "Emerald green glass, Hand-gilded gold foliage, Faceted crystal stopper"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "116",
+    "fields": {
+      "product_type": "Paper & Origami",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Royal Navy, Gold & Ivory 3D Modular Paper Origami Swan",
+      "name_TC": "皇室深藍燙金與象牙白3D三角插立體摺紙天鵝雕塑（附胡桃木底座）",
+      "price": "470",
+      "price_US": "60.26",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image116.jpg",
+      "keywords": "3D modular origami, Metallic gold paper, Navy & ivory cardstock, Swan"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "117",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Cobalt-Blue Hand-Blown Glass Flask with 24k Gold Flakes",
+      "name_TC": "鈷藍手吹玻璃24K金箔香水瓶（附黃銅立體花卉瓶塞）",
+      "price": "450",
+      "price_US": "57.69",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image117.jpg",
+      "keywords": "Cobalt blue blown glass, 24k gold flakes, Cast brass blossom stopper"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "118",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Smoked-Onyx Faceted Perfume Bottle with Marbled Swirl",
+      "name_TC": "煙燻黑曜石切面玻璃流體大理石紋香水瓶（附雕花銀環與黑晶瓶蓋）",
+      "price": "490",
+      "price_US": "62.82",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image118.jpg",
+      "keywords": "Smoked faceted glass, Marbled swirl interior, Engraved silver collar"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "119",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Ocean-Wave Indigo & Sea-Salt Hexagonal Column Soap",
+      "name_TC": "海洋波浪靛藍與粗海鹽矢車菊六角柱形冷製手工香氛皂",
+      "price": "160",
+      "price_US": "20.51",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image119.jpg",
+      "keywords": "Cold-process soap, Coarse sea salt, Cornflower petals, Indigo wave"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "120",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Black Lacquer Octagonal Perfume Bottle with Mother-of-Pearl Cranes",
+      "name_TC": "黑漆八角香水瓶（附螺鈿貝母鑲嵌雙鶴祥雲圖案）",
+      "price": "540",
+      "price_US": "69.23",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image120.jpg",
+      "keywords": "Black lacquer finish, Mother-of-pearl inlay, Flying cranes, Auspicious clouds"
+    }
+  },
+  {
+    "model": "product.product",
+    "pk": "121",
+    "fields": {
+      "product_type": "Soap & Fragrance",
+      "courier": "sf_express",
+      "course": 1,
+      "name": "Rose Clay & Creamy Shea Swirl Round Soap with Leaf Stamp",
+      "name_TC": "玫瑰礦泥與乳木果油渲染圓形植物葉片壓紋冷製手工香氛皂",
+      "price": "155",
+      "price_US": "19.87",
+      "stock": 20,
+      "requires_delivery": true,
+      "is_active": true,
+      "product_image": "products/pd_image121.jpg",
+      "keywords": "Cold-process soap, French rose clay, Shea butter, Botanical leaf stamp"
+    }
+  }
+]

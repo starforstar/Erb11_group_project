@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Handcraft Product Showcase Slider{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_index.css' %}"/>
+{% endblock %}
+{% block content %}
+  <div class="container">
+    <header class="hero">
+      <h1>CraftLink Hong Kong</h1>
+      <p> - made from heart to your hands - </p>
+    </header>
+
+    <!-- Section 1: PRODUCTS SHIPPED TO GLOBAL -->
+    <section class="showcase-section">
+      <div class="section-header">
+        <h2>PRODUCT - MADE FROM HEART TO YOUR HANDS</h2>
+      </div>
+
+      <video class="featured-video" autoplay loop muted playsinline controls preload="auto" poster="{% static 'img/handcraft02.jpg' %}">
+        <source src="{% static 'img/LabubuClothes.mp4' %}" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="slider-wrapper">
+        <div class="slider-track auto-slide" id="slider-1">
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image024.jpg' %}" alt="image024" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Quilted Ivory Astronaut Spacesuit, Bubble Helmet & Star Wand Set</h3>
+              <p class="price">US$ ?2.82</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image003.jpg' %}" alt="image003" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Royal Navy & Ivory Gold-Braid Prince Uniform</h3>
+              <p class="price">US$ ?8.97</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image002.jpg' %}" alt="image002" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Olive Green Stegosaurus Corduroy Hooded Romper</h3>
+              <p class="price">US$ ?3.59</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image006.jpg' %}" alt="image006" class="crop-quarter q-top-left" />
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Indigo Pleated Miao Festival Dress & Silver Crown</h3>
+              <p class="price">US$ ?9.23</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image012.jpg' %}" alt="image012" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Sage Linen Gardener Overalls, Straw Hat & Watering Can Set</h3>
+              <p class="price">US$ ?5.13</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image023.jpg' %}" alt="image023" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Frontier Tan Fringed Suede Cowboy Jacket, Felt Hat & Lasso Set</h3>
+              <p class="price">US$ ?0.26</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image087.jpg' %}" alt="image087" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Velvet Holiday Santa Dress, Fur-Trim Hat & Gift Box Set</h3>
+              <p class="price">US$ ?0.00</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image011.jpg' %}" alt="image011" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Blush Pink Tulle Ballerina Tutu, Pointe Shoes & Pearl Tiara</h3>
+              <p class="price">US$ ?8.72</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image007.jpg' %}" alt="image007" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Silk Road Crimson Velvet & Ikat Equestrian Ensemble</h3>
+              <p class="price">US$ ?6.67</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image008.jpg' %}" alt="image008" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Midnight Navy Velvet Evening Gown & Faux-Fur Stole</h3>
+              <p class="price">US$ ?2.82</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image018.jpg' %}" alt="image018" class="crop-quarter q-top-right"/>
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Celadon Silk Embroidered Hanfu, Pearl Crown & Round Fan</h3>
+              <p class="price">US$ ?6.67</p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image021.jpg' %}" alt="image021" class="crop-quarter q-top-right" />
+            </div>
+            <div class="card-info">
+              <span class="category">Doll Coulture</span>
+              <h3>Navy & Crimson Reflective Firefighter Uniform, Visor Helmet & Axe Set</h3>
+              <p class="price">US$ ?6.41</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: LOCAL WORKSHOP & ARTWORK -->
+    <section class="showcase-section">
+      <div class="section-header">
+        <h2>COURSE - LOCAL WORKSHOP & ARTWORK / ONLINE TUTORIALS</h2>
+        <div class="slider-controls">
+          <button class="slider-btn" onclick="scrollSlider('slider-2', -1)" aria-label="Previous">&#8592;</button>
+          <button class="slider-btn" onclick="scrollSlider('slider-2', 1)" aria-label="Next">&#8594;</button>
+        </div>
+      </div>
+
+      <video class="featured-video" autoplay loop muted playsinline controls preload="auto" poster="{% static 'img/handcraft02.jpg' %}">
+        <source src="{% static 'img/HandCraft4.mp4' %}" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="slider-wrapper">
+        <div class="slider-track auto-slide" id="slider-2">
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image059.jpg' %}" alt="image059" class="crop-quarter q-top-left" />
+            </div>
+            <div class="card-info">
+              <span class="category">Popular Workhop Artwork</span>
+              <h3>Hand-Sculpted Needle-Felted Shiba Inu Puppy with Red Knit Scarf</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image098.jpg' %}" alt="Pressed Flower Heart Shaker" class="crop-quarter q-bottom-right" />
+            </div>
+            <div class="card-info">
+              <span class="category">Popular Workhop Artwork</span>
+              <h3>Metallic Navy, Teal & Gold 3D Paper-Quilled Butterfly Sculpture</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image088.jpg' %}" alt="Pressed Flower Heart Shaker" class="crop-quarter q-bottom-right" />
+            </div>
+            <div class="card-info">
+              <span class="category">Popular Workhop Artwork</span>
+              <h3>Pressed Pink Sakura Blossom, Fern & 24k Gold Resin Bookmark</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <video class="featured-video" autoplay loop muted playsinline controls preload="auto" poster="{% static 'img/handcraft02.jpg' %}">
+                <source src="{% static 'img/MollyApplePit.mp4' %}" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="card-info">
+              <span class="category">New Course</span>
+              <h3>Molding Red Resin Apples</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <video class="featured-video" autoplay loop muted playsinline controls preload="auto" poster="{% static 'img/handcraft02.jpg' %}">
+                <source src="{% static 'img/RoseSoap.mp4' %}" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="card-info">
+              <span class="category">New Course</span>
+              <h3>Handcrafing Soap - Rose Clay & Pink Himalayan Salt</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <video class="featured-video" autoplay loop muted playsinline controls preload="auto" poster="{% static 'img/handcraft02.jpg' %}">
+                <source src="{% static 'img/PaperFox.mp4' %}" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="card-info">
+              <span class="category">New Course</span>
+              <h3>Shaping a complex red floral and white origami fox </h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <video class="featured-video" autoplay loop muted playsinline controls preload="auto" poster="{% static 'img/handcraft02.jpg' %}">
+                <source src="{% static 'img/Perfume.mp4' %}" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="card-info">
+              <span class="category">New Course</span>
+              <h3>Blending handcrafted perfume in crystal bottle</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <video class="featured-video" autoplay loop muted playsinline controls preload="auto" poster="{% static 'img/handcraft02.jpg' %}">
+                <source src="{% static 'img/HandMadeFlower.mp4' %}" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="card-info">
+              <span class="category">New Course</span>
+              <h3>Assembling Korean Style Flower Bouquet</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <video class="featured-video" autoplay loop muted playsinline controls preload="auto" poster="{% static 'img/handcraft02.jpg' %}">
+                <source src="{% static 'img/DrawingTShirt.mp4' %}" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="card-info">
+              <span class="category">New Event!</span>
+              <h3>Charity Fundrasing Competition Featuring Printed Painting Apparel </h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image052.jpg' %}" alt="image052" class="crop-quarter q-bottom-right" />
+            </div>
+            <div class="card-info">
+              <span class="category">Popular Workhop Artwork</span>
+              <h3>Custom Pastel Glass Flower, Star, Gummy Bear & Cherry Phone Lanyard</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image123.jpg' %}" alt="image123" class="crop-quarter q-bottom-right" />
+            </div>
+            <div class="card-info">
+              <span class="category">Popular Workhop Artwork</span>
+              <h3>Handcrafting botanical soap bar filled with pressed flowers and greenery</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="card-media">
+              <img src="{% static 'img/pd_image000.jpg' %}" alt="image000" class="crop-quarter q-bottom-right" />
+            </div>
+            <div class="card-info">
+              <span class="category">Popular Workhop Artwork</span>
+              <h3>Perler Beads of your favourite IP Characters</h3>
+              <p class="price"></p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </div>
+{% endblock %}
+{% block extra_js %}
+  <script src="{% static 'js/product_index.js' %}">
+
+  const videos = [
+  { src: "videos/astronaut.mp4", type: "video/mp4" },
+  { src: "videos/prince.mp4", type: "video/mp4" },
+  { src: "videos/fern-brooch.mp4", type: "video/mp4" }
+];
+
+const videoEl = document.getElementById("showcase-video");
+const sourceEl = videoEl.querySelector("source");
+const prevBtn = document.querySelector(".slider-prev");
+const nextBtn = document.querySelector(".slider-next");
+
+let currentIndex = 0;
+
+function renderVideo(index) {
+  currentIndex = (index + videos.length) % videos.length;
+  const item = videos[currentIndex];
+
+  videoEl.pause();
+
+  if (sourceEl) {
+    sourceEl.src = item.src;
+    if (item.type) sourceEl.type = item.type;
+  } else {
+    videoEl.src = item.src;
+  }
+
+  videoEl.load();
+  // Optional: autoplay after switching (may be blocked if unmuted/not user-triggered)
+  videoEl.play().catch(() => {});
+}
+
+prevBtn.addEventListener("click", () => renderVideo(currentIndex - 1));
+nextBtn.addEventListener("click", () => renderVideo(currentIndex + 1));
+  
+  
+  </script>
+{% endblock %}

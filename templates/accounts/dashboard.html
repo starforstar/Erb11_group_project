@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="craft-warm-page">
   <div class="container py-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
       <div>
@@ -9,7 +8,16 @@
       </div>
     </div>
 
-    {% include 'partials/_alert.html' %}
+   <div class="craftlink-alert-dock" aria-live="polite">
+            {% include 'partials/_alert.html' %}
+</div>
+
+<div class="row mb-4">
+  {% include 'partials/_stat_card.html' with icon="calendar" color="primary" label="已確認課程" value=stats.confirmed_enrollments_count col_md="col-md-6" %}
+  {% include 'partials/_stat_card.html' with icon="book" color="success" label="總報名數" value=stats.total_enrollments_count col_md="col-md-6" %}
+  {% include 'partials/_stat_card.html' with icon="alert" color="warning" label="待付款訂單" value=stats.pending_orders_count col_md="col-md-6" %}
+  {% include 'partials/_stat_card.html' with icon="money" color="teal" label="已付款訂單" value=stats.paid_orders_count col_md="col-md-6" %}
+</div>
 
     <!-- 區塊一：我的課程報名（可依需求與下方訂單區塊對調先後順序） -->
     <div class="card mb-4">
@@ -27,6 +35,7 @@
                   <th>上課日期 / 地點</th>
                   <th>報名狀態</th>
                   <th>報名時間</th>
+                  <th class="text-right">操作</th>
                 </tr>
               </thead>
               <tbody>
@@ -47,7 +56,19 @@
                       <span class="badge badge-info">{{ item.get_status_display }}</span>
                     </td>
                     <td>{{ item.enrolled_at|date:"Y-m-d H:i" }}</td>
+                                    <td class="text-right">
+  {% if item.status != "cancelled" and item.status != "confirmed" %}
+    <form method="post" action="{% url 'accounts:cancel_enrollment' item.id %}" class="d-inline">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-sm btn-outline-danger"
+              onclick="return confirm('確定取消報名？')">取消報名</button>
+    </form>
+  {% else %}
+    <span class="text-muted small">—</span>
+  {% endif %}
+</td>
                   </tr>
+                  
                 {% endfor %}
               </tbody>
             </table>
@@ -102,11 +123,10 @@
         {% else %}
           <div class="p-4 text-muted">
             你目前還沒有任何購買或教材訂單紀錄。
-            <a href="{% url 'courses:home' %}" class="ml-1">前往選購商品</a>
+            <a href="{% url 'products:craftlink' %}" class="ml-1">前往選購商品</a>
           </div>
         {% endif %}
       </div>
     </div>
   </div>
-</div>
 {% endblock %}  

@@ -46,7 +46,19 @@ class Product(models.Model):
     )
     is_active = models.BooleanField(default=True, verbose_name="是否上架")
     product_image = models.ImageField(upload_to="products/", blank=True, null=True, verbose_name="圖片")
-    
+    name_TC = models.CharField(max_length=200, blank=True, verbose_name="商品名稱(繁中)")
+    price_US = models.DecimalField(
+    max_digits=10,
+    decimal_places=2,
+    null=True,
+    blank=True,
+    verbose_name="美元單價",
+    )
+    keywords = models.CharField(
+    max_length=255,
+    blank=True,
+    verbose_name="關鍵字",
+    )
     def __str__(self):
         return self.name
 

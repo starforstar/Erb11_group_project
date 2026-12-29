@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5" style="max-width: 760px;">
+  <h1 class="h3 font-weight-bold mb-4">隱私政策</h1>
+  <p class="text-muted small mb-4">最後更新：2025 年 1 月</p>
+
+  <h2 class="h5 font-weight-bold mt-4">1. 我們收集什麼資料</h2>
+  <p>當你註冊 CraftLink 帳號時，我們收集你的使用者名稱、電子郵件地址，以及你主動填寫的個人資料。手作課程報名與義賣活動中，我們可能收集聯絡方式與參與記錄。</p>
+
+  <h2 class="h5 font-weight-bold mt-4">2. 我們如何使用資料</h2>
+  <p>你的資料用於：帳號驗證、課程與活動通知、平台安全維護，以及改善服務體驗。我們不會將你的個人資料出售給第三方。</p>
+
+  <h2 class="h5 font-weight-bold mt-4">3. 資料分享</h2>
+  <p>與慈善機構合作辦理活動時，僅在活動必要範圍內分享參與者聯絡方式，並事先取得你的同意。</p>
+
+  <h2 class="h5 font-weight-bold mt-4">4. 你的權利</h2>
+  <p>你可以隨時要求查閱、更正或刪除你的個人資料，請透過<a href="{% url 'accounts:contact' %}">聯絡我們</a>提出。</p>
+
+  <h2 class="h5 font-weight-bold mt-4">5. 聯絡方式</h2>
+  <p>如對本政策有疑問，請<a href="{% url 'accounts:contact' %}">聯絡我們</a>。</p>
+</div>
+{% endblock %}

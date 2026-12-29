@@ -12,9 +12,18 @@
 
         <div class="row">
                         <div class="col-md-6 mb-3">
-                {% if course.course_image %}
+                {% if "農曆新年" in course.title %}
+                <img src="{% static 'img/HC629-6.jpeg' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:contain;display:block;">
+                {% elif "手機繩" in course.title %}
+                <img src="{% static 'img/DSC09739-e1767155234907-688x1030.jpg' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:contain;display:block;">
+                {% elif "仿玻璃" in course.title %}
+                <img src="{% static 'img/IMG_2922-e1787386640844-687x1030.jpg' %}" alt="{{ course.title }}"
+                    style="width:100%;max-height:420px;object-fit:contain;display:block;">
+                {% elif course.course_image %}
                 <img src="{{ course.course_image.url }}" alt="{{ course.title }}"
-                    style="width:100%;max-height:420px;object-fit:cover;">
+                style="width:100%;max-height:420px;object-fit:cover;">
                 {% elif "可站立的摺紙 Cute Origami" in course.title %}
                 <img src="{% static 'img/Origami_Cute_Fox.webp' %}" alt="{{ course.title }}"
                     style="width:100%;max-height:420px;object-fit:cover;">
@@ -47,19 +56,25 @@
                     <li>上課日：{{ course.schedule|default:"—" }}</li>
                     <li>上課時間：{{ course.class_time|default:"—" }}</li>
                     <li>名額上限：{{ course.capacity|default:"—" }}</li>
+                    <!--<li>已報名：{{ signup_count }} / {{ course.capacity }}</li>
+                    <li>最少開班人數：2</li>
+                    <li>開班狀態：{{ open_status }}</li> -->
+                    <li>{{ course.registration_deadline|date:"n月j日" }}截止報名</li>
                 </ul>
-                {% if user.is_authenticated %}
-                {% if enrollment and enrollment.status != "cancelled" %}
-                <form method="post" action="{% url 'courses:course_cancel' course.pk %}" class="d-inline">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-danger">取消預約</button>
-                </form>
-                {% else %}
-                <form method="post" action="{% url 'courses:course_enroll' course.pk %}" class="d-inline">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-primary">預約</button>
-                </form>
-                {% endif %}
+                {% if registration_closed %}
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#deadlineModal">預約</button>
+                {% elif user.is_authenticated %}
+                    {% if enrollment and enrollment.status != "cancelled" %}
+                    <form method="post" action="{% url 'courses:course_cancel' course.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">取消預約</button>
+                    </form>
+                    {% else %}
+                    <form method="post" action="{% url 'courses:course_enroll' course.pk %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">預約</button>
+                    </form>
+                    {% endif %}
                 {% else %}
                 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#loginRequiredModal">預約</button>
                 {% endif %}
@@ -79,6 +94,21 @@
             </div>
             <div class="modal-body">
                 請先登入方可預約。
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="deadlineModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">報名已截止</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                抱歉，敬請留意下一期詳情。
             </div>
         </div>
     </div>

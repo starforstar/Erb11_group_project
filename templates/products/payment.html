@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment — CraftLink{% endblock %}
+
+{% block extra_head %}
+<script src="https://js.stripe.com/v3/"></script>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/craftlink_payment.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="cl-pay">
+  <div class="cl-inner">
+    <section class="cl-subhdr">
+      <div>
+        <h1>CraftLink Studio Boutique</h1>
+        <p>Secure payment · Stripe test mode</p>
+      </div>
+      <div class="d-flex align-items-center" style="gap:10px;">
+        <span class="curr-badge" id="currBadge">HK$</span>
+        <a class="back" href="{% url 'products:bag' %}">← Back to bag</a>
+      </div>
+    </section>
+
+    <div id="banner" class="banner"></div>
+    <div id="payArea" class="wrap">
+      <p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px">Loading…</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.CRAFTLINK_PAY_CFG = {
+    bagUrl: "{% url 'products:bag' %}",
+    catalogueUrl: "{% url 'products:craftlink' %}",
+    paidApiUrl: "/api/orders/{ref}/paid",
+    loginUrl: "{% url 'accounts:login' %}",
+    allowDemoFallback: false
+  };
+</script>
+<script src="{% static 'js/craftlink_payment.js' %}"></script>
+{% endblock %}

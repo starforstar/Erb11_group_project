@@ -1,19 +1,28 @@
 {% if messages %}
-{% for message in messages %}
-<div class="container" id="message">
- <div class="alert alert-warning alert-dismissible text-center alert-{{message.tags}}" role="alert">
-  <button type="button" class="close" data-dismiss="alert">
-    <span aria-hidden="true">&times;</span>
-  </button>
-  <strong>
-    {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %} 
-    Error:
-    {% else %}
-    {{message.tags | title}}
-    {% endif %}
-  </strong>
-  {{message}}
- </div>
+<div class="craftlink-alerts" role="region" aria-label="系統提示">
+  {% for message in messages %}
+  <div class="craftlink-alert-item">
+    <div
+      class="alert alert-dismissible craftlink-alert craftlink-alert--{{ message.tags|default:'info' }} mb-0"
+      role="alert"
+    >
+      <button type="button" class="close" data-dismiss="alert" aria-label="關閉提示">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <strong class="craftlink-alert-title">
+        {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+          錯誤：
+        {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+          成功：
+        {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+          提醒：
+        {% else %}
+          {{ message.tags|title }}：
+        {% endif %}
+      </strong>
+      <span class="craftlink-alert-body">{{ message }}</span>
+    </div>
+  </div>
+  {% endfor %}
 </div>
-{% endfor %}
 {% endif %}

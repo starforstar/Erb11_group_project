@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Confirm Your Order — CraftLink{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/craftlink_bag.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="cl-bag">
+  <div class="cl-inner">
+    <section class="cl-subhdr">
+      <div>
+        <h1>CraftLink Studio Boutique</h1>
+        <p>Review &amp; confirm your order</p>
+      </div>
+      <div class="d-flex align-items-center" style="gap:10px;">
+        <span class="curr-badge" id="currBadge">HK$</span>
+        <a class="back" href="{% url 'products:craftlink' %}">← Continue shopping</a>
+      </div>
+    </section>
+
+    <div id="wrap" class="wrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.CRAFTLINK_BAG_CFG = {
+    paymentUrl: "{% url 'products:payment' %}",
+    catalogueUrl: "{% url 'products:craftlink' %}",
+    ordersApiUrl: "/api/orders",
+    loginUrl: "{% url 'accounts:login' %}"
+  };
+</script>
+<script src="{% static 'js/craftlink_bag.js' %}"></script>
+{% endblock %}

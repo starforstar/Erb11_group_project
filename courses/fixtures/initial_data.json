@@ -1,0 +1,174 @@
+[
+  {
+    "model": "courses.organization",
+    "pk": 1,
+    "fields": {
+      "name": "童心手作社",
+      "description": "專注為基層兒童提供手作體驗，透過創作建立自信。",
+      "contact": "2380 1234",
+      "address": "九龍旺角彌敦道 123 號",
+      "organization_image": "organizations/org1.jpeg"
+    }
+  },
+  {
+    "model": "courses.organization",
+    "pk": 2,
+    "fields": {
+      "name": "銀齡藝坊",
+      "description": "由退休工藝師組成，教授傳統編織與陶藝，促進跨代共融。",
+      "contact": "2570 5678",
+      "address": "香港島灣仔軒尼詩道 456 號",
+      "organization_image": "organizations/org2.jpeg"
+    }
+  },
+  {
+    "model": "courses.organization",
+    "pk": 3,
+    "fields": {
+      "name": "綠手作工作室",
+      "description": "推廣環保手作，使用回收物料製作生活用品。",
+      "contact": "3100 9012",
+      "address": "新界沙田新城市中央廣場 789 號",
+      "organization_image": "organizations/org3.jpeg"
+    }
+  },
+  {
+    "model": "courses.tutor",
+    "pk": 1,
+    "fields": {
+      "name": "陳老師",
+      "bio": "擁有 15 年陶藝教學經驗，擅長拉坯與釉藥調配。"
+    }
+  },
+  {
+    "model": "courses.tutor",
+    "pk": 2,
+    "fields": {
+      "name": "黃老師",
+      "bio": "傳統刺繡工藝師，曾於多間大專院校任教。"
+    }
+  },
+  {
+    "model": "courses.tutor",
+    "pk": 3,
+    "fields": {
+      "name": "李老師",
+      "bio": "手作皮革設計師，專注環保植鞣革與手工縫製。"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 1,
+    "fields": {
+      "organization": 1,
+      "tutor": 1,
+      "title": "陶藝拉坯入門班",
+      "price": "480.00",
+      "capacity": 12,
+      "min_students": 4,
+      "registration_deadline": "2027-01-15",
+      "is_active": true,
+      "schedule": "逢星期六",
+      "location": "旺角童心手作社 3 樓",
+      "course_description": "從拉坯、修坯到上釉，4 堂課完成自己的第一件陶器。",
+      "start_time": "2027-01-20",
+      "end_time": "2027-02-10",
+      "signup_info": "網上報名，名額有限",
+      "class_time": "下午 2:00 - 4:00",
+      "created_at": "2026-12-01T10:00:00Z",
+      "course_image": "courses/course1.jpeg"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 2,
+    "fields": {
+      "organization": 2,
+      "tutor": 2,
+      "title": "傳統刺繡體驗班",
+      "price": "320.00",
+      "capacity": 15,
+      "min_students": 5,
+      "registration_deadline": "2027-01-10",
+      "is_active": true,
+      "schedule": "逢星期三",
+      "location": "灣仔銀齡藝坊 2 樓",
+      "course_description": "學習基本針法，完成一幅小型花鳥刺繡。",
+      "start_time": "2027-01-18",
+      "end_time": "2027-02-08",
+      "signup_info": "網上報名或電話報名",
+      "class_time": "晚上 7:00 - 9:00",
+      "created_at": "2026-12-02T10:00:00Z",
+      "course_image": "courses/course2.jpeg"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 3,
+    "fields": {
+      "organization": 3,
+      "tutor": 3,
+      "title": "環保皮革小物工作坊",
+      "price": "450.00",
+      "capacity": 10,
+      "min_students": 3,
+      "registration_deadline": "2027-01-20",
+      "is_active": true,
+      "schedule": "逢星期日",
+      "location": "沙田綠手作工作室",
+      "course_description": "利用回收植鞣革製作卡套或鑰匙包，學習基礎手縫。",
+      "start_time": "2027-01-24",
+      "end_time": "2027-02-14",
+      "signup_info": "網上報名",
+      "class_time": "上午 10:00 - 12:00",
+      "created_at": "2026-12-03T10:00:00Z",
+      "course_image": "courses/course3.jpeg"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 4,
+    "fields": {
+      "organization": 1,
+      "tutor": 1,
+      "title": "親子陶藝共學班",
+      "price": "380.00",
+      "capacity": 16,
+      "min_students": 6,
+      "registration_deadline": "2027-01-25",
+      "is_active": true,
+      "schedule": "逢星期六",
+      "location": "旺角童心手作社 3 樓",
+      "course_description": "家長與孩子一起製作小動物陶偶，促進親子互動。",
+      "start_time": "2027-01-30",
+      "end_time": "2027-02-20",
+      "signup_info": "網上報名",
+      "class_time": "上午 10:30 - 12:30",
+      "created_at": "2026-12-04T10:00:00Z",
+      "course_image": "courses/course4.jpeg"
+    }
+  },
+  {
+    "model": "courses.course",
+    "pk": 5,
+    "fields": {
+      "organization": 2,
+      "tutor": 2,
+      "title": "手作布藝收納袋班",
+      "price": "280.00",
+      "capacity": 12,
+      "min_students": 4,
+      "registration_deadline": "2027-02-01",
+      "is_active": true,
+      "schedule": "逢星期二",
+      "location": "灣仔銀齡藝坊 2 樓",
+      "course_description": "學習車縫與手縫技巧，製作可重用的布藝收納袋。",
+      "start_time": "2027-02-05",
+      "end_time": "2027-02-26",
+      "signup_info": "網上報名",
+      "class_time": "下午 3:00 - 5:00",
+      "created_at": "2026-12-05T10:00:00Z",
+      "course_image": "courses/course5.jpeg"
+    }
+  }
+]
