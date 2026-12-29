@@ -10,6 +10,7 @@ from courses.models import Enrollment, Course, Organization
 from product.models import Order, OrderItem, Product
 from django.http import HttpResponseForbidden
 from django.views.decorators.http import require_POST
+from django.db.models import Sum
 
 User = get_user_model()
 
@@ -40,7 +41,7 @@ def register_view(request):
         form = CustomUserCreationForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, "You are now registered and go log-in!")
+            messages.success(request, "註冊成功！請前往登入。")
             return redirect("accounts:login")
         else:
             a = random.randint(1, 9)
@@ -72,7 +73,7 @@ def login_view(request):
         password = request.POST.get("password", "")
 
         if not username or not password:
-            messages.error(request, "Please enter both username and password.")
+            messages.error(request, "請輸入帳號和密碼。")
             return render(
                 request,
                 "accounts/login.html",
@@ -82,12 +83,12 @@ def login_view(request):
         user = authenticate(request, username=username, password=password)
         if user is not None:
             login(request, user)
-            messages.success(request, "You are now logged in!")
+            messages.success(request, "登入成功！")
             if _is_admin_user(user):
                 return redirect("accounts:admin_dashboard")
-            return redirect("accounts:dashboard")
+            return redirect("courses:home")
 
-        messages.error(request, "Invalid username or password.")
+        messages.error(request, "帳號或密碼錯誤。")
         return render(
             request,
             "accounts/login.html",
@@ -166,13 +167,16 @@ def dashboard_view(request):
     return render(request, "accounts/dashboard.html", context)
 
 
+def _is_super_admin(user) -> bool:
+    return bool(user and user.is_authenticated and user.is_superuser)
+
+
 def _is_admin_user(user) -> bool:
     return bool(
         user
         and user.is_authenticated
-        and (getattr(user, "role", None) == "admin" or user.is_staff or user.is_superuser)
+        and (user.is_staff or user.is_superuser)
     )
-
 
 @login_required
 def admin_dashboard_view(request):
@@ -184,15 +188,22 @@ def admin_dashboard_view(request):
         Course.objects.select_related("organization", "tutor").order_by("-created_at", "-id")
     )
     products = list(Product.objects.order_by("id"))
-
+    enrollments = list(
+        Enrollment.objects.select_related("student", "course")
+        .order_by("-enrolled_at")
+    )
     course_form = CourseForm(initial={"is_active": True})
     product_form = ProductForm(initial={"is_active": True})
+    paid_orders = Order.objects.filter(status=Order.Status.PAID)
+    total_revenue = paid_orders.aggregate(total=Sum("total_amount"))["total"] or 0
+    pending_enrollments_count = Enrollment.objects.filter(status=Enrollment.Status.PENDING).count()
 
     context = {
         "courses": courses,
         "products": products,
         "course_form": course_form,
         "product_form": product_form,
+        "enrollments": enrollments,  
         "stats": {
             "active_courses_count": sum(1 for c in courses if c.is_active),
             "total_courses_count": len(courses),
@@ -200,6 +211,10 @@ def admin_dashboard_view(request):
             "total_products_count": len(products),
             "enrollments_count": Enrollment.objects.count(),
             "orders_count": Order.objects.count(),
+            "total_revenue": total_revenue,
+            "pending_enrollments_count": pending_enrollments_count,
+            "active_courses_display": f"{sum(1 for c in courses if c.is_active)} / {len(courses)}",
+            "active_products_display": f"{sum(1 for p in products if p.is_active)} / {len(products)}",
         },
     }
     return render(request, "accounts/admin_dashboard.html", context)
@@ -315,3 +330,58 @@ def change_view(request):
         "target_obj": obj,
     }
     return render(request, "accounts/change.html", context)
+
+@login_required
+@require_POST
+def cancel_enrollment_view(request, enrollment_id):
+    enrollment = get_object_or_404(Enrollment, pk=enrollment_id, student=request.user)
+    if enrollment.status == Enrollment.Status.CANCELLED:
+        messages.info(request, "此報名已經取消。")
+    elif enrollment.status == Enrollment.Status.CONFIRMED:
+        messages.warning(request, "已確認的報名無法自行取消，請聯絡客服。")
+    else:
+        enrollment.status = Enrollment.Status.CANCELLED
+        enrollment.save(update_fields=["status"])
+        messages.success(request, f"已取消「{enrollment.course.title}」的報名。")
+    return redirect("accounts:dashboard")
+
+@login_required
+@require_POST
+def admin_enrollment_status_view(request, enrollment_id):
+    if not _is_admin_user(request.user):
+        return HttpResponseForbidden("沒有管理員權限")
+
+    enrollment = get_object_or_404(Enrollment, pk=enrollment_id)
+    new_status = (request.POST.get("status") or "").strip()
+
+    if new_status not in (Enrollment.Status.CONFIRMED, Enrollment.Status.CANCELLED):
+        messages.error(request, "無效的狀態。")
+        return redirect("accounts:admin_dashboard")
+
+    enrollment.status = new_status
+    enrollment.save(update_fields=["status"])
+    label = "已確認" if new_status == Enrollment.Status.CONFIRMED else "已取消"
+    messages.success(request, f"已將「{enrollment.course.title}」的預約{label}。")
+    return redirect("accounts:admin_dashboard")
+
+def privacy(request):
+    return render(request, 'pages/privacy.html')
+
+def terms(request):
+    return render(request, 'pages/terms.html')
+
+def contact(request):
+    if request.method == "POST":
+        message = request.POST.get("message", "").strip()
+        if not message:
+            messages.error(request, "請輸入意見內容。")
+        else:
+            messages.success(request, "已收到你的意見，我們會盡快回覆。")
+            return redirect(request.path)   # ← 改這行，直接回 /accounts/contact/
+    return render(request, "pages/contact.html")
+
+def about(request):
+    return render(request, 'about.html')
+
+def forgot_password(request):
+    return render(request, "pages/forgot_password.html")

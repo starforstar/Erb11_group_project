@@ -8,6 +8,7 @@ urlpatterns = [
     path("", include("courses.urls")),
     path("accounts/", include("accounts.urls")),
     path("", include("new.urls")),
+    path("", include("product.urls")),
 
 ]
 

@@ -1,0 +1,67 @@
+[
+  {
+    "model": "new.news",
+    "pk": 1,
+    "fields": {
+      "title": "陶藝拉坯入門班 現正招生",
+      "date_label": "2027 年 1 月開課",
+      "summary": "由陳老師親自教授，4 堂課完成自己的第一件陶器。名額有限，立即報名。",
+      "image": "news/new1.jpeg",
+      "link": "/courses/1/",
+      "is_published": true,
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "new.news",
+    "pk": 2,
+    "fields": {
+      "title": "傳統刺繡體驗班 加開週末場",
+      "date_label": "2027 年 1 月開課",
+      "summary": "黃老師帶領學習基本針法，完成一幅小型花鳥刺繡。適合初學者。",
+      "image": "news/new2.jpeg",
+      "link": "/courses/2/",
+      "is_published": true,
+      "created_at": "2026-12-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "new.news",
+    "pk": 3,
+    "fields": {
+      "title": "義賣手作花環 慈善籌款",
+      "date_label": "長期義賣",
+      "summary": "所有義賣商品收入扣除平台服務費後，全數撥捐合作慈善機構。",
+      "image": "news/new3.jpeg",
+      "link": "/products/",
+      "is_published": true,
+      "created_at": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "new.news",
+    "pk": 4,
+    "fields": {
+      "title": "環保皮革小物工作坊 新增場次",
+      "date_label": "2027 年 1 月開課",
+      "summary": "利用回收植鞣革製作卡套或鑰匙包，學習基礎手縫技巧。",
+      "image": "news/new4.jpeg",
+      "link": "/courses/3/",
+      "is_published": true,
+      "created_at": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "new.news",
+    "pk": 5,
+    "fields": {
+      "title": "親子陶藝共學班 歡迎報名",
+      "date_label": "2027 年 2 月開課",
+      "summary": "家長與孩子一起製作小動物陶偶，促進親子互動，歡迎家庭參加。",
+      "image": "news/new5.jpeg",
+      "link": "/courses/4/",
+      "is_published": true,
+      "created_at": "2026-12-05T10:00:00Z"
+    }
+  }
+]

@@ -1,28 +1,49 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
-  {% include 'partials/_alert.html' %}
-</section>
-<section class="craft-warm-page">
-  <h2>組織</h2>
-  {% if organizations %}
-    <div class="card-list">
-      {% for org in organizations %}
-        <article class="card">
-         <h3>{{ org.name }}</h3>
-          {% if org.organization_image %}
-            <div class="mb-3">
-              <img src="{{ org.organization_image.url }}" alt="{{ org.name }}" class="img-thumbnail" style="max-height: 160px;">
-            </div>
-          {% endif %}
-          <p>{{ org.description }}</p>
-          <p>聯絡電話: {{ org.contact }} </p>
-          <p>地址: {{ org.address }}</p>
-        </article>
-      {% endfor %}
+
+<section class="org-page">
+  <div class="container">
+    {% include 'partials/_alert.html' %}
+
+    <div class="org-page-head">
+      <h2>合作機構</h2>
+      <p>與 CraftLink 一起用手作連結社區的慈善夥伴。</p>
     </div>
-  {% else %}
-    <p>None</p>
-  {% endif %}
+
+    {% if organizations %}
+      <div class="row">
+        {% for org in organizations %}
+          <div class="col-12 col-md-6 col-lg-4 mb-4">
+            <article class="org-card">
+              {% if org.organization_image %}
+                <div class="org-card-img-wrap">
+                  <img src="{{ org.organization_image.url }}"
+                       alt="{{ org.name }}"
+                       class="org-card-img">
+                </div>
+              {% endif %}
+
+              <div class="org-card-body">
+                <h3 class="org-card-title">{{ org.name }}</h3>
+                <p class="org-card-desc">{{ org.description }}</p>
+
+                <div class="org-card-meta">
+                  {% if org.contact %}
+                    <p><strong>聯絡電話：</strong>{{ org.contact }}</p>
+                  {% endif %}
+                  {% if org.address %}
+                    <p><strong>地址：</strong>{{ org.address }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-center text-muted">暫時未有合作機構。</p>
+    {% endif %}
+  </div>
 </section>
+
 {% endblock %}

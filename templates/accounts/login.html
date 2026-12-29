@@ -5,83 +5,111 @@
   <div class="row no-gutters login-box">
 
     {% comment %} 左側深色視覺區 {% endcomment %}
-    <div class="col-lg-5 d-none d-lg-block position-relative p-0 text-white bg-dark">
-      <img
-  id="loginLeftImg"
-  data-src="https://picsum.photos/600/400"
-  src="https://picsum.photos/600/400"
-  alt="CraftLink 手作社視覺圖"
-  class="w-100 h-100"
-  style="object-fit: cover;"
-/>
+{% load static %}
+
+<div class="col-lg-5 d-none d-lg-block position-relative p-0 text-white bg-dark">
+  <img
+    id="loginLeftImg"
+    src="{% static 'img/login_1.jpeg' %}"
+    data-images="{% static 'img/login_1.jpeg' %}|{% static 'img/login_2.jpeg' %}|{% static 'img/login_3.jpeg' %}|{% static 'img/login_4.jpeg' %}"
+    alt="CraftLink 手作社視覺圖"
+    class="w-100 h-100 d-block"
+    style="object-fit: cover; transition: opacity 0.6s ease;"
+  />
       <div
         class="card-img-overlay d-flex flex-column justify-content-end p-4 p-lg-5"
         style="background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,0) 100%);"
       >
-        <p class="lead mb-2 text-center">
+        <div class="login-left-title">用手作連接社區</div>
+        <div class="login-left-sub">
           手作達人 × 慈善機構，一起打造有溫度的社區興趣班與義賣體驗。
-        </p>
-        <div class="small text-light text-center">
-          <div class="font-weight-bold">CraftLink 手作社</div>
-          <div>社區手作與公益共創平台</div>
         </div>
+        <div class="login-left-brand">CraftLink 手作社 · 公益共創平台</div>
       </div>
     </div>
 
     {% comment %} 右側登入表單區 {% endcomment %}
     <div class="col-12 col-lg-7 position-relative d-flex flex-column justify-content-center p-3 p-md-4 login-right-panel">
 
-    {% comment %} 动态背景层 {% endcomment %}
-<div
-  id="loginBg"
-  class="login-bg-layer"
-  data-bg="https://picsum.photos/600/400"
-></div>
-      {% comment %} 内容层：所有可见内容放这里 {% endcomment %}
+      {% comment %} 动态背景层 {% endcomment %}
+      <div
+        id="loginBg"
+        class="login-bg-layer"
+        data-bg="{% static 'img/login.jpeg' %}"
+      ></div>
+
+      {% comment %} 内容层 {% endcomment %}
       <div class="login-content-layer">
-
-        <div class="text-right small text-muted mb-2">
-          還沒有帳號？
-          <a href="{% url 'accounts:register' %}" class="font-weight-bold text-primary">立即註冊</a>
-        </div>
-
         <div class="mx-auto w-100" style="max-width: 420px;">
-          <h1 class="h3 font-weight-bold mb-1">現在登入</h1>
-          <p class="text-muted small mb-3">
-            請輸入你的帳號與密碼登入 CraftLink 帳號。
-          </p>
+          <div class="login-card">
 
-          <form method="POST" action="{% url 'accounts:login' %}">
-            {% csrf_token %}
+            <h1 class="h3 font-weight-bold mb-1">現在登入</h1>
+            <p class="text-muted small mb-4">
+              請輸入你的帳號與密碼登入 CraftLink 帳號。
+            </p>
+            
+<div class="craftlink-alert-dock" aria-live="polite">
+            {% include 'partials/_alert.html' %}
+</div>
 
-            <div class="form-group mb-3">
-              <label for="id_username" class="small font-weight-bold text-uppercase text-muted">使用者名稱</label>
-              <input type="text" name="username" id="id_username" class="form-control"
-                     placeholder="輸入你的使用者名稱" required />
-            </div>
+            <form method="POST" action="{% url 'accounts:login' %}">
+              {% csrf_token %}
 
-            <div class="form-group mb-2">
-              <label for="id_password" class="small font-weight-bold text-uppercase text-muted">密碼</label>
-              <input type="password" name="password" id="id_password" class="form-control"
-                     placeholder="輸入你的密碼" required />
-            </div>
+          <!-- 使用者名稱 -->
+<div class="form-group mb-3">
+  <label for="id_username" class="small font-weight-bold text-uppercase text-muted">使用者名稱</label>
+  <div class="input-icon-wrap">
+    <input type="text" name="username" id="id_username" class="form-control"
+           placeholder="輸入你的使用者名稱" required />
+    <svg class="input-icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </svg>
+  </div>
+</div>
 
-            <div class="text-right mb-3">
-              <a href="#" class="small text-muted">忘記密碼？</a>
-            </div>
+<!-- 密碼 -->
+<div class="form-group mb-2">
+  <label for="id_password" class="small font-weight-bold text-uppercase text-muted">密碼</label>
+  <div class="input-icon-wrap input-group-wrap">
+    <div class="input-group">
+      <input type="password" name="password" id="id_password"
+             class="form-control" placeholder="輸入你的密碼" required />
+      <div class="input-group-append">
+        {% include "partials/_password_toggle.html" with target_id="id_password" aria_label="顯示密碼" %}
+      </div>
+    </div>
+    <svg class="input-icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+  </div>
+</div>
 
-            <button type="submit" class="btn btn-primary font-weight-bold px-4 py-2">
-              登入
-            </button>
-          </form>
+              <div class="text-right mb-4">
+                <a href="{% url 'accounts:forgot_password' %}" class="small text-muted">忘記密碼？</a>
+              </div>
 
-          <br />
-          {% include 'partials/_alert.html' %}
+              <button type="submit" class="btn btn-primary font-weight-bold w-100">
+                登入
+              </button>
+            </form>
+
+<div class="text-center small text-muted mt-3">
+  還沒有帳號？
+  <a href="{% url 'accounts:register' %}" class="font-weight-bold text-primary">立即註冊</a>
+</div>
+          </div>
         </div>
       </div>
     </div>
 
   </div>
 </div>
+{% endblock %}
+{% block extra_js %}
 <script src="{% static 'js/login-bg.js' %}"></script>
+<script src="{% static 'js/password-toggle.js' %}"></script>
 {% endblock %}

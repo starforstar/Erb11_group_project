@@ -61,7 +61,7 @@ class CustomUserCreationForm(UserCreationForm):
         self.fields["password2"].widget.attrs.update(
             {
                 "class": "form-control",
-                "placeholder": "再次輸入你的密碼",
+                "placeholder": "再次輸入密碼",
                 "autocomplete": "new-password",
             }
         )
@@ -79,6 +79,8 @@ class CourseForm(forms.ModelForm):
             "end_time",
             "price",
             "capacity",
+            "min_students",
+            "registration_deadline",
             "course_description",
             "course_image",
             "is_active",
@@ -103,6 +105,12 @@ class CourseForm(forms.ModelForm):
             ),
             "capacity": forms.NumberInput(
                 attrs={"class": "form-control", "min": "1"}
+            ),
+            "registration_deadline": forms.DateInput(
+                attrs={"class": "form-control", "type": "date"}
+            ),
+            "min_students": forms.NumberInput(
+                attrs={"class": "form-control", "step": "1", "min": "1"}
             ),
             "course_description": forms.Textarea(
                 attrs={

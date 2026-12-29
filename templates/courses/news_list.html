@@ -4,7 +4,7 @@
 {% block content %}
 <div style="background:#f3ebe3; width:100%; min-height:70vh;">
 <div class="container my-5" style="max-width:720px;">
-    <h1 class="mb-2">最新消息／活動</h1>
+    <h1 class="mb-2">最新消息／未來課程</h1>
     <p class="mb-4 text-muted">開班、義賣與社區活動資訊。</p>
 
     {% for item in news_items %}
@@ -12,7 +12,7 @@
         <div class="text-muted small mb-1">{{ item.date_label }}</div>
         <h2 class="h5 mb-2">{{ item.title }}</h2>
         {% if item.image %}
-        <img src="{% static item.image %}" alt="{{ item.title }}"
+        <img src="/media/{{ item.image }}" alt="{{ item.title }}"
                 style="width:100%;height:420px;object-fit:cover;object-position:center;display:block;"
                 class="mb-3">
         {% endif %}

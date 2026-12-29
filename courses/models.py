@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from datetime import date
 
 
 class Organization(models.Model):
@@ -54,6 +55,14 @@ class Course(models.Model):
         default=30,
         verbose_name="名額上限",
     )
+    min_students = models.PositiveIntegerField(
+        default=2,
+        verbose_name="最少開班人數",
+    )
+    registration_deadline = models.DateField(
+        default=date(2026, 12, 26),
+        verbose_name="截止報名日期",
+    )
     is_active = models.BooleanField(default=True, verbose_name="是否開放報名")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="建立時間")
     schedule = models.CharField(max_length=100, blank=True, verbose_name="上課日")
@@ -68,6 +77,22 @@ class Course(models.Model):
 
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.pk and not self.is_active:
+            self.enrollments.exclude(status="cancelled").update(status="cancelled")
+
+    def signup_count(self):
+        return self.enrollments.exclude(status="cancelled").count()
+
+    def open_status(self):
+        count = self.signup_count()
+        if count < self.min_students:
+            return "唔夠人數開班"
+        if count >= self.capacity:
+            return "已滿額"
+        return "已夠人數開班"
 
 class Enrollment(models.Model):
     class Status(models.TextChoices):

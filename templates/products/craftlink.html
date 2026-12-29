@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}CraftLink Studio Boutique{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/craftlink_boutique.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="cl-boutique" id="clMain">
+  <div class="cl-inner">
+    <section class="cl-subhdr">
+      <div class="top">
+        <div class="brand">
+          <h1 id="hT">CraftLink Studio Boutique</h1>
+          <p id="hS">— made from heart to your hands</p>
+        </div>
+        <div class="ctrls">
+          <div class="pill">
+            <button type="button" id="bEn" class="on">EN</button>
+            <button type="button" id="bTc">繁中</button>
+          </div>
+          <div class="pill">
+            <button type="button" id="bHk" class="on">HK$</button>
+            <button type="button" id="bUs">US$</button>
+          </div>
+          <a class="btn-cl" href="{% url 'products:orders' %}">📊 Orders</a>
+          <button type="button" id="openBagBtn" aria-haspopup="dialog" aria-controls="bDrw" aria-expanded="false" style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e5ddd5;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600;color:#2b231d;">
+            <span>Bag (<span id="bCnt">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bar">
+      <div class="srow">
+        <input type="text" id="qIn" placeholder="Search name, SKU, keywords...">
+        <select id="cSel"></select>
+        <select id="sSel">
+          <option value="sku">Sort: Product #</option>
+          <option value="asc">Price: Low → High</option>
+          <option value="desc">Price: High → Low</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="skM"> Skip missing</label>
+      </div>
+      <div class="chips" id="cBar"></div>
+    </section>
+
+    <div class="pager" id="pTop"></div>
+    <section class="grid" id="grid"></section>
+    <div class="pager" id="pBot"></div>
+  </div>
+</div>
+
+<div class="cl-ovl" id="ovl"></div>
+<aside class="cl-drw" id="bDrw" role="dialog" aria-modal="true">
+  <h2><span>🛍 Studio Order Bag</span><button type="button" class="x" id="closeBagBtn">✕</button></h2>
+  <div class="blist" id="bList"></div>
+  <div class="btot" id="bTot"></div>
+  <a class="btn-confirm" href="{% url 'products:bag' %}">Review &amp; confirm order →</a>
+</aside>
+
+<script id="rawData" type="text/plain">
+Sakura Hanfu Doll Couture Set|櫻花漢服娃衣套裝|0|880|Doll Couture,Hanfu,Sakura
+Indigo Linen Doll Robe|靛藍亞麻娃衣長袍|0|760|Doll Couture,Indigo
+Miniature Silk Cheongsam|迷你絲質旗袍|0|690|Doll Couture,Sakura
+Hand-Stitched Leather Pouch|手工縫製皮革小包|1|420|Leather
+Botanical Print Table Runner|植物印染桌旗|1|380|Leather,Indigo
+Woven Indigo Wall Hanging|靛藍編織掛飾|1|560|Indigo,Leather
+Sakura Petal Resin Pendant|櫻花花瓣樹脂吊墜|2|260|Resin,Sakura
+Pressed Flower Resin Coaster Set|押花樹脂杯墊套裝|2|320|Resin
+Silver Filigree Ear Cuff|銀絲耳骨夾|2|480|Resin
+Stained Glass Moonlight Panel|彩繪玻璃月光掛板|3|1250|Stained Glass
+Hand-Blown Glass Vase|手工吹製玻璃花瓶|3|980|Stained Glass
+Stained Glass Hummingbird Suncatcher|彩繪玻璃蜂鳥捕光飾|3|640|Stained Glass
+Origami Crane Mobile|摺紙千羽鶴吊飾|4|350|Origami
+Washi Paper Lantern|和紙燈籠|4|290|Origami
+Folded Paper Garden Kit|摺紙花園套件|4|180|Origami
+Sakura Cold-Process Soap|櫻花冷製手工皂|5|120|Soap,Sakura
+Indigo Charcoal Facial Bar|靛藍竹炭潔面皂|5|150|Soap,Indigo
+Botanical Perfume Roll-On|植物香氛滾珠香水|5|340|Perfume,Soap
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.CRAFTLINK_CFG = { imgPrefix: "{% static 'img/' %}" };
+</script>
+<script src="{% static 'js/craftlink_boutique.js' %}"></script>
+{% endblock %}

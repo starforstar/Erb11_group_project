@@ -4,105 +4,46 @@
 {% block title %}首頁｜手作社 CraftLink{% endblock %}
 
 {% block content %}
-<section style="background:#f3ebe3; overflow:hidden;">
-  <div class="container-fluid px-0">
-    <div class="row no-gutters" style="height:calc(100vh - 56px); max-height:calc(100vh - 56px);">
 
-      <div class="col-lg-5 d-flex align-items-center" style="background:#f3ebe3;">
-        <div style="padding:2rem 2.5rem; max-width:32rem;">
-          <p style="letter-spacing:0.12em; font-size:0.8rem; color:#6b5e4e; margin-bottom:0.75rem;">手作 · 社區 · 慈善</p>
-          <h1 style="font-size:clamp(2.2rem,4.5vw,3.2rem); font-weight:700; line-height:1.1; color:#1f1a14; margin-bottom:1rem;">
-            CraftLink<br><span style="color:#007bff;">手作社</span>
-          </h1>
-          <p style="color:#5c5348; font-size:1.05rem; margin-bottom:1.5rem;">
-            連接手作達人、慈善機構同社區朋友。報名興趣班，用雙手創造，亦支持弱勢社群。
-          </p>
-          <a class="btn btn-primary btn-lg" href="{% url 'courses:course_list' %}">瀏覽興趣班</a>
-        </div>
+<div class="craftlink-alert-dock" aria-live="polite">
+  {% include 'partials/_alert.html' %}
+</div>
+
+<section style="background:#f3ebe3;">
+  <div class="container">
+    <div class="row align-items-center" style="min-height: 70vh;">
+
+      <div class="col-lg-5 py-5">
+        <p style="letter-spacing:0.12em; font-size:0.8rem; color:#6b5e4e; margin-bottom:0.75rem;">手作 · 社區 · 慈善</p>
+        <h1 style="font-size:clamp(2.2rem,4.5vw,3.2rem); font-weight:700; line-height:1.1; color:#1f1a14; margin-bottom:1rem;">
+          CraftLink<br><span style="color:#007bff;">手作社</span>
+        </h1>
+        <p style="color:#5c5348; font-size:1.05rem; margin-bottom:1.5rem;">
+          連接手作達人、慈善機構同社區朋友。報名興趣班，用雙手創造，亦支持弱勢社群。
+        </p>
+        <a class="btn btn-primary btn-lg" href="{% url 'courses:course_list' %}">瀏覽興趣班</a>
       </div>
 
-      <div class="col-lg-7" style="height:100%; overflow:hidden;">
+      <div class="col-lg-7">
         <img
           src="{% static 'img/photo-1609446154807-d56805f0e007.avif' %}"
           alt="兒童穿珠手作活動"
-          style="width:100%; height:100%; object-fit:cover; object-position:center; display:block;"
+          style="width:100%; height: 70vh; object-fit:cover; object-position:center; display:block; border-radius: 12px;"
         >
       </div>
 
     </div>
   </div>
 </section>
+
+<section class="py-5" style="background:#f3ebe3;">
+  <div class="container">
+    <div class="row text-center">
+{% include 'partials/_home_icon.html' with color="#007bff" icon="book"     number=stats.organizations_count label="合作機構" %}
+{% include 'partials/_home_icon.html' with color="#198754" icon="calendar" number=stats.courses_count       label="已開課程" %}
+{% include 'partials/_home_icon.html' with color="#b8860b" icon="people"   number=stats.enrollments_count   label="參與人次" %}
+{% include 'partials/_home_icon.html' with color="#6f42c1" icon="money"    number=stats.donation_total      label="義賣籌款" %}
+    </div>
+  </div>
+</section>
 {% endblock %}
-
-/* ===== home split：一版過 ===== */
-.home-split {
-  background: #f3ebe3;
-  flex: 1 0 auto;
-  overflow: hidden;
-}
-
-.home-split-row {
-  height: calc(100vh - 56px); /* navbar 高度 */
-  max-height: calc(100vh - 56px);
-  margin: 0;
-}
-
-.home-split-copy {
-  background: #f3ebe3;
-}
-
-.home-split-inner {
-  padding: 2rem 2.5rem;
-  max-width: 32rem;
-}
-
-.home-kicker {
-  letter-spacing: 0.12em;
-  font-size: 0.8rem;
-  color: #6b5e4e;
-  margin-bottom: 0.75rem;
-}
-
-.home-brand {
-  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.1;
-  color: #1f1a14;
-  margin-bottom: 1rem;
-}
-
-.home-brand span {
-  color: #007bff;
-}
-
-.home-lead {
-  color: #5c5348;
-  font-size: 1.05rem;
-  margin-bottom: 1.5rem;
-}
-
-.home-split-media {
-  height: 100%;
-  overflow: hidden;
-}
-
-.home-hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;   /* 裁切而唔拉長 */
-  object-position: center;
-  display: block;
-}
-
-@media (max-width: 991.98px) {
-  .home-split-row {
-    height: auto;
-    max-height: none;
-  }
-  .home-split-media {
-    height: 45vh;
-  }
-  .home-hero-img {
-    height: 45vh;
-  }
-}
